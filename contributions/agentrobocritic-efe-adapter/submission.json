@@ -1,0 +1,66 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "agentrobocritic-efe-adapter",
+  "title": "AgentRoboCritic: visual coding-agent traces on Embodied First Exam",
+  "summary": "Coding agents inspect simulator views, explain the next operation in their own words and issue tool calls. This adapter selects 397 successful evaluation traces from 15 suites. The published files contain the adapter and metadata only.",
+  "benchmark_id": "custom_agentrobocritic_efe",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "native_agentic",
+  "cot_source": "native",
+  "contributors": [
+    {
+      "name": "Yiyang Du et al. (AgentRoboCritic)",
+      "affiliation": "Carnegie Mellon University, University of Illinois at Urbana-Champaign and Bosch Research",
+      "role": "Original data"
+    },
+    {
+      "name": "ShareRUA Maintainers",
+      "github": "rua-index",
+      "affiliation": "StarVLA Community",
+      "role": "ShareRUA format adapter"
+    }
+  ],
+  "hf_dataset_id": "shareRUA/agentrobocritic-efe-adapter",
+  "hf_revision": "851175bc782544d842a46752f6c3cfcd22fb1dc2",
+  "license": "other",
+  "source_dataset_url": "https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics/tree/c67e353cae63b98cc642586cab3c7742476f38ae/sources/agentrobocritic",
+  "dataset_split": "eval",
+  "training_eligible": false,
+  "holdout_verified": true,
+  "holdout_statement": "All records are evaluation rollouts. The converter assigns every selected episode to eval and produces no training split. Keep them out of training for the underlying benchmarks.",
+  "dataset_meta": {
+    "data_origin": "public_dataset_conversion",
+    "rollout_method": "visual_cli_agent",
+    "cot_pattern": "code_execution_trace",
+    "execution_paradigm": "cli_coding_agent",
+    "trace_fidelity": "sanitized_native",
+    "cot_pattern_note": "Native assistant text is interleaved with calls. At least one observation precedes a note and a later call. No per-call rationale or private reasoning is inferred.",
+    "environment": "simulation",
+    "success_filter": "success_only",
+    "language": "en",
+    "policy_or_agent": "GPT-6 Astra, GPT-6.2 Astra and Fable 5.2",
+    "harness": "Recorded OAR coding-agent interfaces",
+    "declared_total_episodes": 397,
+    "source_dataset_name": "AgentRoboCritic / Embodied First Exam via OAR v0.1",
+    "source_revision": "c67e353cae63b98cc642586cab3c7742476f38ae",
+    "source_attribution": "Yiyang Du and the AgentRoboCritic team collected the trajectories. Open Agentic Robotics (OAR) distributes the contributed records. ShareRUA Maintainers provide the format adapter.",
+    "task_families": [
+      "bigym2",
+      "dexjoco",
+      "ikea-mujoco",
+      "libero-max",
+      "metaworldplus",
+      "molmospaces",
+      "mujoco-playground",
+      "pandadyn",
+      "roboarc",
+      "robolab",
+      "robopaint",
+      "robotwin-2",
+      "robowits",
+      "vlabench",
+      "yamlab"
+    ],
+    "notes": "The OAR authorization names OAR v0.1. No independent redistribution rights are asserted for trajectories, images, model outputs or third-party assets. Local use is subject to source terms. The adapter omits host and system scaffolding, preserves visible assistant text and call arguments, and never executes recorded code."
+  }
+}

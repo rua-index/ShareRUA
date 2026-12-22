@@ -1,0 +1,84 @@
+{
+  "schema_version": "sharerua.validation.v1",
+  "status": "PASS",
+  "storage_format": "custom_adapter",
+  "validated_at": "2026-12-22T14:20:26Z",
+  "stats": {
+    "episodes": 5,
+    "unique_physical_episodes": 5,
+    "messages": 440,
+    "assistant_turns": 231,
+    "supervised_turns": 226,
+    "masked_assistant_turns": 5,
+    "image_references": 80,
+    "tool_returned_images": 80,
+    "unique_images_decoded": 80,
+    "cameras_declared": 1,
+    "contract_has_eef_state": false,
+    "observation_turns_with_state": 161,
+    "episodes_with_tools": 5,
+    "tool_call_turns": 204,
+    "total_tool_calls": 204,
+    "tool_response_messages": 204,
+    "turns_with_think_rationale": 0,
+    "avg_rationale_words": 0,
+    "json_structured_action_turns": 0,
+    "unique_tasks": 5,
+    "unique_layouts": 5,
+    "episodes_with_layout_id": 5,
+    "episodes_missing_layout_id": 0,
+    "max_episodes_per_layout": 1,
+    "layout_cap_limit": 10,
+    "layouts_over_cap": 0,
+    "top_over_cap_layouts": [],
+    "success_episodes": 5,
+    "outcome_tier_counts": {
+      "success_complete": 5,
+      "goal_directed_partial": 0,
+      "unlabeled": 0
+    },
+    "split_counts": {
+      "train": 0,
+      "eval": 5,
+      "unlabeled": 0
+    },
+    "turns_per_episode": {
+      "min": 33,
+      "median": 48,
+      "mean": 46.2,
+      "max": 57
+    },
+    "turn_histogram": {
+      "1": 0,
+      "2-5": 0,
+      "6-10": 0,
+      "11-20": 0,
+      "21-50": 3,
+      "51+": 2
+    },
+    "avg_images_per_episode": 16
+  },
+  "hashes": {
+    "rollouts_jsonl_sha256": "6d2d162ec8262f903d9fdb222f825995b3e67f6d70f063b9901a16774de58b3d",
+    "contract_json_sha256": "3162db3e869071571c598de0ea0cfcd27d4f34105ab4f15439f6f9b57183a8a1",
+    "submission_json_sha256": "fde358549049f0dddcfaf00b506875e15e352cac18a2f2d1c17579ea84c6c90d"
+  },
+  "checks": {
+    "chat_roles_and_boundaries": true,
+    "tool_call_pairing_ok": true,
+    "all_referenced_images_decoded": true,
+    "causal_user_anti_leakage": true,
+    "no_host_path_or_prompt_leakage": true,
+    "holdout_split_check": true,
+    "layout_diversity_cap_ok": true,
+    "outcome_tier_separation_ok": true
+  },
+  "errors": [],
+  "error_count": 0,
+  "warnings": [
+    "rollouts.jsonl: 2 episode(s) exceed 50 turns and 0 episode(s) exceed 100 images; if converting high-frequency teleop (20-50Hz), consider sparse manipulation keyframes or action-chunked turns (horizon_steps_per_turn)"
+  ],
+  "warning_count": 1,
+  "validation_scope": "sample_verified",
+  "adapter_script": "converter.py"
+}

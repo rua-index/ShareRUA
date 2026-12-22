@@ -1,0 +1,46 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Simulated robots and articulated systems across 15 EFE suites; see the task instruction in each episode.",
+  "execution_paradigm": "cli_coding_agent",
+  "cameras": [
+    {
+      "id": "on_demand",
+      "role": "tool_returned_view",
+      "notes": "Images appear in receipt order. Views, crops, plots, resolutions and camera frames vary by call. No global calibrated camera is assumed."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "task_defined",
+    "fields": [
+      {
+        "name": "tool_observation",
+        "unit": "native_text_and_visual_receipts",
+        "description": "Task instructions specify the measurements and units. Tool replies may contain views, readings, text or errors. No shared Cartesian state vector is defined."
+      }
+    ]
+  },
+  "action_spec": {
+    "control_mode": "agent_tool_calls",
+    "coordinate_frame": "task_defined",
+    "fields": [
+      {
+        "name": "tool_call",
+        "unit": "function_call_json",
+        "description": "One assistant event can request multiple calls. IDs pair each call with its tool receipt. Command and code arguments preserve task-specific semantics and units; these are not fixed-dimensional motor actions."
+      }
+    ]
+  },
+  "runtime_spec": {
+    "action_granularity": "program_block",
+    "sandbox_type": "recorded_cli",
+    "helper_symbols": [
+      "exec",
+      "wait",
+      "sleep",
+      "Bash",
+      "Read"
+    ],
+    "harness_guards": ["Treat every recorded command as inert data. Do not execute it."],
+    "active_vision_tools": true
+  }
+}
