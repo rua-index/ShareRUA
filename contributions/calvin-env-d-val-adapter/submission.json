@@ -1,0 +1,52 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "calvin-env-d-val-adapter",
+  "title": "CALVIN Env D Validation | Franka Panda Dual-View Action-Chunk Adapter",
+  "summary": "Reproducible ShareRUA adapter indexing the 1,087 official CALVIN Env D validation demonstrations (episodes 22966-24052, 299 language instructions) from the MIT-licensed LeRobot Parquet release fywang/calvin-task-ABCD-D-lerobot with verified world-frame EEF state, dual RGB cameras, and 4-step physical delta-pose action chunks reserved strictly for evaluation.",
+  "benchmark_id": "calvin",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "offline_demo_converted",
+  "cot_source": "none",
+  "dataset_split": "eval",
+  "training_eligible": false,
+  "environment_domain": "simulation",
+  "contributors": [
+    {
+      "name": "Junhao Chen",
+      "github": "yisuanwang",
+      "hf": "yisuanwang",
+      "affiliation": "SIGS, Tsinghua University, Shenzhen"
+    }
+  ],
+  "hf_dataset_id": "fywang/calvin-task-ABCD-D-lerobot",
+  "hf_revision": "ab479911f329e14555a4988778b2514a897bbb82",
+  "source_dataset_url": "https://huggingface.co/datasets/fywang/calvin-task-ABCD-D-lerobot/tree/ab479911f329e14555a4988778b2514a897bbb82",
+  "license": "MIT",
+  "holdout_verified": true,
+  "holdout_statement": "Only the upstream validation split (episodes 22966-24052, 1,087 Env D validation trajectories) is selected by this adapter, explicitly tagged dataset_split='eval' and training_eligible=false so Env D sequences never mix into training. The upstream train split (0:22966, which spans environments A, B, C, and D) is excluded by default.",
+  "dataset_meta": {
+    "data_origin": "public_dataset_conversion",
+    "rollout_method": "calvin_env_d_4step_chunks",
+    "cot_pattern": "none_direct_action",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "offline_converted",
+    "success_filter": "success_only",
+    "outcome_tier": "success_complete",
+    "harness": "CALVIN PyBullet Tabletop (LeRobot v2.1 Parquet)",
+    "policy_or_agent": "Human teleoperation demonstrations (CALVIN benchmark, Mees et al. 2022)",
+    "environment": "CALVIN Env D simulation",
+    "language": "en",
+    "task_families": [
+      "open_drawer",
+      "turn_on_led",
+      "lift_block_slider",
+      "move_slider_left",
+      "turn_on_lightbulb"
+    ],
+    "source_dataset_name": "fywang/calvin-task-ABCD-D-lerobot",
+    "source_attribution": "Original CALVIN benchmark by Oier Mees, Lukas Hermann, Erick Rosete-Beas, and Wolfram Burgard (University of Freiburg, MIT License); LeRobot v2.1 Parquet mirror hosted at fywang/calvin-task-ABCD-D-lerobot (MIT License).",
+    "source_revision": "ab479911f329e14555a4988778b2514a897bbb82",
+    "declared_total_episodes": 1087,
+    "notes": "Custom + Adapter contribution with zero upstream re-upload. All 5 sample episodes (22966, 22968, 22970, 22972, 22983) were downloaded at pinned revision ab479911f329e14555a4988778b2514a897bbb82, SHA-256 verified, converted to 4-step physical delta-pose action chunks (73 supervised turns, 146 dual-view PNG frames), and checked for physical kinematics alignment: pooled Pearson r=1.000000 between action[0:3]*0.02 and next-step eef_pos_m displacement across x, y, and z, and verified +1.0 open (0.08 m) / -1.0 close (0.00 m) gripper polarity. Local CALVIN PyBullet simulator replay was not run; physical state-action kinematics were verified directly from recorded proprioception."
+  }
+}

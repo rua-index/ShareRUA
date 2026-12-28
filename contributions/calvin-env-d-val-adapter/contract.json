@@ -1,0 +1,107 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "franka_panda_single_arm",
+  "execution_paradigm": "direct_action",
+  "control_frequency_hz": 10.0,
+  "cameras": [
+    {
+      "id": "static_rgb",
+      "role": "external_third_person",
+      "resolution": [
+        200,
+        200
+      ],
+      "notes": "CALVIN fixed desk-facing static RGB camera (upstream column observation.images.top)"
+    },
+    {
+      "id": "gripper_rgb",
+      "role": "eye_in_hand",
+      "resolution": [
+        84,
+        84
+      ],
+      "notes": "CALVIN Franka Panda wrist-mounted RGB camera (upstream column observation.images.wrist)"
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "world",
+    "fields": [
+      {
+        "name": "eef_pos_m",
+        "shape": [
+          3
+        ],
+        "unit": "m",
+        "description": "End-effector TCP XYZ position in CALVIN world coordinates (observation.state[0:3])"
+      },
+      {
+        "name": "eef_euler_xyz_rad",
+        "shape": [
+          3
+        ],
+        "unit": "rad",
+        "description": "End-effector TCP Euler XYZ roll/pitch/yaw orientation in radians (observation.state[3:6])"
+      },
+      {
+        "name": "gripper_width_m",
+        "shape": [
+          1
+        ],
+        "unit": "m",
+        "description": "Parallel-jaw gripper opening width in [0.00, 0.08] m (observation.state[6]; 0.08 m fully open, 0.00 m closed)"
+      },
+      {
+        "name": "joint_pos_rad",
+        "shape": [
+          7
+        ],
+        "unit": "rad",
+        "description": "Franka Panda 7-DoF arm joint positions in radians (observation.state[7:14])"
+      },
+      {
+        "name": "gripper_state",
+        "shape": [
+          1
+        ],
+        "unit": "discrete_-1_or_1",
+        "description": "Binary gripper state (+1.0 open, -1.0 closed; observation.state[14])"
+      }
+    ]
+  },
+  "action_spec": {
+    "control_mode": "delta_eef_pose_chunk",
+    "coordinate_frame": "world",
+    "horizon_steps_per_turn": 4,
+    "horizon_steps_range": [
+      1,
+      4
+    ],
+    "fields": [
+      {
+        "name": "eef_delta_m",
+        "shape": [
+          3
+        ],
+        "unit": "m",
+        "description": "Per-step Cartesian TCP translation delta in world frame (CALVIN rel_actions[0:3] * 0.02 m; verified r=1.0000 against next-step eef_pos_m)"
+      },
+      {
+        "name": "eef_rot_euler_delta_rad",
+        "shape": [
+          3
+        ],
+        "unit": "rad",
+        "description": "Per-step Euler XYZ rotation delta in radians (CALVIN rel_actions[3:6] * 0.05 rad)"
+      },
+      {
+        "name": "gripper_cmd",
+        "shape": [
+          1
+        ],
+        "unit": "discrete_-1_or_1",
+        "description": "Discrete gripper command (+1.0 open, -1.0 close; verified against gripper_width_m)"
+      }
+    ],
+    "notes": "Each assistant turn outputs {\"actions\": [...]} with up to 4 sequential 10 Hz steps (0.40 s per full chunk). Physical deltas are a lossless rescaling of upstream CALVIN relative actions (0.02 m translation scale, 0.05 rad rotation scale) verified directly against consecutive proprioceptive states across all sampled episodes."
+  }
+}
