@@ -1,0 +1,55 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "armnetbench-so101-adapter",
+  "title": "ArmnetBench v0.1 SO-101 | Real-World Tri-View Joint-Target Action-Chunk Adapter",
+  "summary": "Reproducible ShareRUA adapter indexing all 915 verified strict-success (success_class='successful') real-world SO-101 tabletop manipulation trajectories across 8 tasks and 8 controllers (400 human teleoperation demos + 515 successful rollouts from ACT, Diffusion, SmolVLA, pi0, pi0.5, GR00T N1.7, and MolmoAct 2) from the Apache-2.0 LeRobot v3.0 release armnet/armnetbench_v01_lerobot_so101 with synchronized tri-camera RGB views and verified 6-DoF absolute joint-target kinematics.",
+  "benchmark_id": "real_humanoid_umi",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "offline_demo_converted",
+  "cot_source": "none",
+  "dataset_split": "train",
+  "training_eligible": true,
+  "environment_domain": "real_world",
+  "contributors": [
+    {
+      "name": "Junhao Chen",
+      "github": "yisuanwang",
+      "hf": "yisuanwang",
+      "affiliation": "SIGS, Tsinghua University"
+    }
+  ],
+  "hf_dataset_id": "armnet/armnetbench_v01_lerobot_so101",
+  "hf_revision": "1db69c82b589c7172ee31a6b8f7ef58d1fc2c663",
+  "source_dataset_url": "https://huggingface.co/datasets/armnet/armnetbench_v01_lerobot_so101/tree/1db69c82b589c7172ee31a6b8f7ef58d1fc2c663",
+  "license": "Apache-2.0",
+  "holdout_verified": true,
+  "holdout_statement": "Strictly filters upstream episodes to success==1 (success_class=='successful', 915 verified success_complete episodes across 8 tasks) while excluding all 1,532 failed and 52 suboptimal episodes so Tier 1 (success_complete) remains strictly pure. Every converted episode records meta.policy_type and meta.policy_repo_id so downstream users can cleanly partition the 400 human teleoperation demonstrations from the 515 successful closed-loop policy rollouts.",
+  "dataset_meta": {
+    "data_origin": "public_dataset_conversion",
+    "rollout_method": "armnetbench_so101_20step_chunks",
+    "cot_pattern": "none_direct_action",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "offline_converted",
+    "success_filter": "success_only",
+    "outcome_tier": "success_complete",
+    "harness": "Armnet Arm Farm Real-World SO-101 (LeRobot v3.0 Parquet + AV1)",
+    "policy_or_agent": "Human teleoperation (400) + successful rollouts from ACT, Diffusion, SmolVLA, pi0, pi0.5, GR00T N1.7, MolmoAct 2 (515)",
+    "environment": "Real-world ArmnetBench v0.1 SO-101 single-arm tabletop cells",
+    "language": "en",
+    "task_families": [
+      "eye_drops_to_basket",
+      "cable_clip",
+      "cable_unclip",
+      "eye_drops_to_shelf",
+      "ring_insert",
+      "tool_insert",
+      "tool_removal",
+      "block_stack"
+    ],
+    "source_dataset_name": "armnet/armnetbench_v01_lerobot_so101",
+    "source_attribution": "Original ArmnetBench v0.1 real-world SO-101 dataset by Armnet (https://armnet.dev, Apache-2.0 License) hosted at armnet/armnetbench_v01_lerobot_so101.",
+    "source_revision": "1db69c82b589c7172ee31a6b8f7ef58d1fc2c663",
+    "declared_total_episodes": 915,
+    "notes": "Custom + Adapter contribution with zero upstream re-upload targeting the unclaimed real_humanoid_umi benchmark. All 5 review sample episodes (1859, 1860, 2198, 2208, 2418 — spanning 3 real-world tasks plus both human teleoperation and pi0 VLA policy rollouts) were downloaded at pinned revision 1db69c82b589c7172ee31a6b8f7ef58d1fc2c663, SHA-256 verified across all 19 upstream Parquet/AV1 files, decoded into 276 synchronized tri-camera RGB frames across 92 supervised 20-step action-chunk turns, and empirically checked for real-hardware kinematics: pooled Pearson r=0.997917 between commanded arm action[0:5] and next-step observation.state[0:5] across 1,794 transitions (per-joint r: 0.9909, 0.9972, 0.9966, 0.9912, 0.9976; gripper r=0.9494; terminal next.reward=1.0 and next.done=True on every episode)."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "sharerua.validation.v1",
+  "status": "PASS",
+  "storage_format": "custom_adapter",
+  "validated_at": "2026-12-28T08:55:42Z",
+  "stats": {
+    "episodes": 5,
+    "unique_physical_episodes": 5,
+    "messages": 189,
+    "assistant_turns": 92,
+    "supervised_turns": 92,
+    "masked_assistant_turns": 0,
+    "image_references": 276,
+    "tool_returned_images": 0,
+    "unique_images_decoded": 276,
+    "cameras_declared": 3,
+    "contract_has_eef_state": true,
+    "observation_turns_with_state": 92,
+    "episodes_with_tools": 0,
+    "tool_call_turns": 0,
+    "total_tool_calls": 0,
+    "tool_response_messages": 0,
+    "turns_with_think_rationale": 0,
+    "avg_rationale_words": 0.0,
+    "json_structured_action_turns": 92,
+    "unique_tasks": 3,
+    "unique_layouts": 5,
+    "episodes_with_layout_id": 5,
+    "episodes_missing_layout_id": 0,
+    "max_episodes_per_layout": 1,
+    "layout_cap_limit": 10,
+    "layouts_over_cap": 0,
+    "top_over_cap_layouts": [],
+    "success_episodes": 5,
+    "outcome_tier_counts": {
+      "success_complete": 5,
+      "goal_directed_partial": 0,
+      "unlabeled": 0
+    },
+    "split_counts": {
+      "train": 5,
+      "eval": 0,
+      "unlabeled": 0
+    },
+    "turns_per_episode": {
+      "min": 9,
+      "median": 18,
+      "mean": 18.4,
+      "max": 35
+    },
+    "turn_histogram": {
+      "1": 0,
+      "2-5": 0,
+      "6-10": 1,
+      "11-20": 3,
+      "21-50": 1,
+      "51+": 0
+    },
+    "avg_images_per_episode": 55.2
+  },
+  "hashes": {
+    "rollouts_jsonl_sha256": "aafafb0260f4edcbc33263c7e9103e6b147d8a6c882063e1bb9dc50d4bc2624a",
+    "contract_json_sha256": "741636b5cc1ce3d6a385faa4a76f2942394b55a5d9d8ad9cf5ad208d66965599",
+    "submission_json_sha256": "f8cd6bd04a0f3169ec3fd050e58e4a58ae338b9aa50372518dbdf17f7a3da3f0"
+  },
+  "checks": {
+    "chat_roles_and_boundaries": true,
+    "tool_call_pairing_ok": true,
+    "all_referenced_images_decoded": true,
+    "causal_user_anti_leakage": true,
+    "no_host_path_or_prompt_leakage": true,
+    "holdout_split_check": true,
+    "layout_diversity_cap_ok": true,
+    "outcome_tier_separation_ok": true
+  },
+  "errors": [],
+  "error_count": 0,
+  "warnings": [],
+  "warning_count": 0,
+  "validation_scope": "sample_verified",
+  "adapter_script": "converter.py"
+}

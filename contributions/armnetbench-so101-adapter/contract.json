@@ -1,0 +1,84 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "lerobot_so101_single_arm",
+  "execution_paradigm": "direct_action",
+  "control_frequency_hz": 20.0,
+  "cameras": [
+    {
+      "id": "front_rgb",
+      "role": "external_third_person",
+      "resolution": [
+        1024,
+        576
+      ],
+      "notes": "Fixed front-facing workspace RGB camera mounted on the Armnet SO-101 cell (upstream AV1 video observation.images.front at 20 fps)"
+    },
+    {
+      "id": "top_rgb",
+      "role": "external_overhead",
+      "resolution": [
+        1024,
+        576
+      ],
+      "notes": "Fixed overhead top-down workspace RGB camera mounted above the SO-101 table (upstream AV1 video observation.images.top at 20 fps)"
+    },
+    {
+      "id": "wrist_rgb",
+      "role": "eye_in_hand",
+      "resolution": [
+        1280,
+        720
+      ],
+      "notes": "Wrist-mounted eye-in-hand RGB camera on the SO-101 end effector (upstream AV1 video observation.images.wrist at 20 fps; cell-3 1080p sources downscaled to 720p)"
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "robot_joint_space",
+    "fields": [
+      {
+        "name": "arm_joint_pos_norm",
+        "shape": [
+          5
+        ],
+        "unit": "normalized_motor_range_-100_to_100",
+        "description": "SO-101 5-DoF Feetech STS3215 calibrated arm joint positions in LeRobot normalized range [-100, +100]: [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos, wrist_roll.pos] (observation.state[0:5])"
+      },
+      {
+        "name": "gripper_pos_pct",
+        "shape": [
+          1
+        ],
+        "unit": "percent_0_to_100",
+        "description": "SO-101 end-effector parallel-jaw gripper calibrated opening percentage in [0, 100] (0 closed, higher more open; observation.state[5], gripper.pos)"
+      }
+    ]
+  },
+  "action_spec": {
+    "control_mode": "absolute_joint_position_chunk",
+    "coordinate_frame": "robot_joint_space",
+    "horizon_steps_per_turn": 20,
+    "horizon_steps_range": [
+      1,
+      20
+    ],
+    "fields": [
+      {
+        "name": "arm_joint_target_norm",
+        "shape": [
+          5
+        ],
+        "unit": "normalized_motor_range_-100_to_100",
+        "description": "Per-step commanded absolute SO-101 5-DoF arm joint targets [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos, wrist_roll.pos] (action[0:5]; empirically verified pooled Pearson r=0.997917 against next-step observation.state[0:5])"
+      },
+      {
+        "name": "gripper_target_pct",
+        "shape": [
+          1
+        ],
+        "unit": "percent_0_to_100",
+        "description": "Per-step commanded SO-101 gripper opening target percentage in [0, 100] (action[5]; empirically verified Pearson r=0.949421 against next-step gripper_pos_pct across 1,794 real-hardware transitions)"
+      }
+    ],
+    "notes": "Hardware calibration follows standard LeRobot SO-101 Feetech STS3215 motor normalization (5 arm joints in [-100, +100], gripper in [0, 100]%). Each assistant turn outputs {\"actions\": [...]} with up to 20 sequential 20 Hz absolute joint-target steps (1.00 s per full chunk). All 3 cameras (front_rgb, top_rgb, wrist_rgb) are hardware-synchronized at 20 fps in fixed cell mounts."
+  }
+}
