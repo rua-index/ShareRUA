@@ -1,0 +1,53 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "kinex-handson-transfer16-traces-adapter",
+  "title": "Kinex HandsOn Transfer-16 Dexterous Coding-Agent Traces (Adapter)",
+  "summary": "Reproducible ShareRUA Custom + Adapter indexing all 83 verified successful closed-loop coding-agent evaluation episodes (across 4 Kinex runs, 11 solved dexterous manipulation tasks spanning comb/gen/flex families, and 39 unique task-seed layouts, max 4/layout) from the MIT-licensed release stacx-lab/kinex-handson-traces. Preserves the full 16-tool OpenAI-compatible schema, native GPT-6.3 Astra reasoning summaries, structured Python `exec` / workspace / skill-library tool calls, paired simulator receipts, and SHA256-verified 854x480 head/wrist RGB observations on dual ROKAE AR5 arms with 20-DoF Wuji hands.",
+  "benchmark_id": "custom_handson_transfer16",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "native_agentic",
+  "cot_source": "native",
+  "dataset_split": "eval",
+  "training_eligible": false,
+  "environment_domain": "simulation",
+  "contributors": [
+    {
+      "name": "Junhao Chen",
+      "github": "yisuanwang",
+      "hf": "yisuanwang",
+      "affiliation": "SIGS, Tsinghua University"
+    }
+  ],
+  "hf_dataset_id": "stacx-lab/kinex-handson-traces",
+  "hf_revision": "2e1864d8e20bde5522262f316eb43e3aaf0688d0",
+  "source_dataset_url": "https://huggingface.co/datasets/stacx-lab/kinex-handson-traces/tree/2e1864d8e20bde5522262f316eb43e3aaf0688d0",
+  "code_url": "https://github.com/stacx-lab/kinex",
+  "license": "MIT",
+  "holdout_verified": true,
+  "holdout_statement": "All 16 tasks in stacx-lab/kinex-handson-traces (`eval_comb01..06`, `eval_gen01..07`, `eval_flex01..03`) are official HandsOn Transfer-16 evaluation tasks (`protocol: handson-eval-v1`, disjoint from Core-50 practice tasks). Accordingly, the entire contribution is strictly isolated in `dataset_split='eval'` with `training_eligible=false`. Across all 83 verified successful episodes, there are 39 unique `(task, candidate)` layouts with max 4 episodes per layout (well within the 10/layout cap).",
+  "dataset_meta": {
+    "data_origin": "evaluation_rollout",
+    "rollout_method": "kinex_handson_dexterous_coding_agent",
+    "cot_pattern": "code_execution_trace",
+    "execution_paradigm": "cli_coding_agent",
+    "trace_fidelity": "sanitized_native",
+    "success_filter": "success_only",
+    "declared_total_episodes": 83,
+    "harness": "Kinex coding agent (Pi runtime + kinex-sim ROS2 Jazzy on Isaac Sim 5.1; basic, V8, and V14 workspace configs)",
+    "policy_or_agent": "GPT-6.3 Astra (xhigh & medium reasoning efforts across basic, V14, and V8 configurations)",
+    "environment": "HandsOn Transfer-16 bimanual dexterous manipulation (dual 7-DoF ROKAE AR5 arms + dual 20-DoF Wuji hands in Isaac Sim 5.1)",
+    "language": "en",
+    "collection_period": "2026-12",
+    "task_families": [
+      "handson_comb",
+      "handson_gen",
+      "handson_flex"
+    ],
+    "source_dataset_name": "stacx-lab/kinex-handson-traces",
+    "upstream_hf_dataset_id": "stacx-lab/kinex-handson-traces",
+    "upstream_hf_revision": "2e1864d8e20bde5522262f316eb43e3aaf0688d0",
+    "source_revision": "2e1864d8e20bde5522262f316eb43e3aaf0688d0",
+    "source_attribution": "Original Kinex HandsOn Transfer-16 evaluation traces created by stacx-lab (https://huggingface.co/datasets/stacx-lab/kinex-handson-traces, MIT license) using Kinex (https://github.com/stacx-lab/kinex) on HandsOn in Isaac Sim 5.1. ShareRUA adapter, dexterous ROKAE AR5 + Wuji physical contract alignment, SHA256 frame verification, error-turn supervision masking, and 4-episode sample verification contributed by Junhao Chen (SIGS, Tsinghua University).",
+    "notes": "Zero-reupload Custom + Adapter for an upstream Hugging Face dataset hosting native closed-loop coding-agent RUA traces on HandsOn Transfer-16 dexterous bimanual manipulation. Across all 4 complete Kinex runs in site/results.json (`basic-astra63-xhigh`: 30/80, `v14-astra63-xhigh`: 30/80, `basic-astra63-medium`: 8/32, `v8-astra63-medium`: 15/32), 83 of 224 evaluated episodes pass HandsOn's native evaluation verdict (`native_reward=1.0`) across 11 solved tasks in all 3 families (`gen`: 76, `comb`: 6, `flex`: 1) and 39 unique `(task, candidate)` layouts (max 4/layout). Assistant turns whose tool call raised an error remain visible in context and are masked out of `supervise`. The 4-episode sample spans 3 distinct dexterous tasks (`eval_gen02_open_trash_bin`, `eval_gen03_orient_bottle_upright`, `eval_gen07_stack_boxes`) across both `basic` and `v14` configurations."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Bimanual dual 7-DoF ROKAE AR5 arms with dual 20-DoF Wuji dexterous five-finger hands in Isaac Sim 5.1 (HandsOn Transfer-16)",
+  "execution_paradigm": "cli_coding_agent",
+  "scope": "Covers all 83 verified successful closed-loop Kinex coding-agent evaluation episodes across all 4 Kinex runs (basic-astra63-xhigh, v14-astra63-xhigh, basic-astra63-medium, v8-astra63-medium), 11 solved HandsOn Transfer-16 tasks across all 3 families (comb, gen, flex), and 39 unique (task, candidate) layouts (max 4/layout) in stacx-lab/kinex-handson-traces (MIT license). Each episode executes multi-turn tool calls (Python `exec` over the `kinex` ROS2/device API, `read`, `write`, `edit`, `bash`, `lib`, `device`, `device_stop`, `skill`, etc.) with paired simulator receipts, palm-pose and 20-DoF hand-joint telemetry, and 854x480 RGB camera observations.",
+  "cameras": [
+    {
+      "id": "head_camera",
+      "role": "external_third_person",
+      "resolution": "854x480",
+      "notes": "Fixed overhead RGB camera above the bimanual station (`device('head_camera').topic('image')`, optical frame `head_camera/base`) exposing calibrated `geometry`, `project`, and `unproject` services; captured on demand inside `exec` Python scripts."
+    },
+    {
+      "id": "left_camera",
+      "role": "eye_in_hand",
+      "resolution": "854x480",
+      "notes": "Eye-in-hand RGB camera mounted on the left ROKAE AR5 wrist looking along the left Wuji hand (`device('left_camera').topic('image')`, optical frame `left_camera/base`); captured on demand inside `exec` Python scripts."
+    },
+    {
+      "id": "right_camera",
+      "role": "eye_in_hand",
+      "resolution": "854x480",
+      "notes": "Eye-in-hand RGB camera mounted on the right ROKAE AR5 wrist looking along the right Wuji hand (`device('right_camera').topic('image')`, optical frame `right_camera/base`); captured on demand inside `exec` Python scripts."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "handson_rokae_wuji_arm_base",
+    "notes": "Queried dynamically via `device(<arm>).topic('pose_state').next()`, `device(<arm>).topic('joint_state').next()`, and `device(<hand>).topic('joint_state').next()` inside `exec` Python cells, alongside `world.now()` simulation time budget (`used_s` / `max_s`) and URDF/device profiles under `.kinex/devices/`. Palm poses are expressed in `left_arm/base` and `right_arm/base` in metres with unit quaternions `(x, y, z, w)`.",
+    "fields": [
+      {
+        "name": "left_arm_eef_palm_pose",
+        "shape": [7],
+        "unit": "m_and_quaternion_xyzw",
+        "description": "Measured left ROKAE AR5 palm-link pose [x, y, z, qx, qy, qz, qw] in `left_arm/base` from `left_arm/pose_state`."
+      },
+      {
+        "name": "left_arm_joint_state",
+        "shape": [7],
+        "unit": "rad",
+        "description": "Measured 7-DoF left ROKAE AR5 arm joint positions in URDF units from `left_arm/joint_state`."
+      },
+      {
+        "name": "left_hand_joint_state",
+        "shape": [20],
+        "unit": "rad",
+        "description": "Measured 20-DoF left Wuji five-finger dexterous hand joint positions (finger1 thumb .. finger5 little finger)."
+      },
+      {
+        "name": "right_arm_eef_palm_pose",
+        "shape": [7],
+        "unit": "m_and_quaternion_xyzw",
+        "description": "Measured right ROKAE AR5 palm-link pose [x, y, z, qx, qy, qz, qw] in `right_arm/base` from `right_arm/pose_state`."
+      },
+      {
+        "name": "right_arm_joint_state",
+        "shape": [7],
+        "unit": "rad",
+        "description": "Measured 7-DoF right ROKAE AR5 arm joint positions in URDF units from `right_arm/joint_state`."
+      },
+      {
+        "name": "right_hand_joint_state",
+        "shape": [20],
+        "unit": "rad",
+        "description": "Measured 20-DoF right Wuji five-finger dexterous hand joint positions (finger1 thumb .. finger5 little finger)."
+      }
+    ]
+  },
+  "action_spec": {
+    "coordinate_frame": "handson_rokae_wuji_arm_base",
+    "control_mode": "agent_tool_calls",
+    "notes": "Each assistant turn invokes one or more registered Kinex coding-agent tools (`exec` running async Python scripts publishing ROS2 `MultiDOFJointTrajectory` palm-pose trajectories to `left_arm/pose_target` & `right_arm/pose_target` and 20-joint `JointTrajectory` targets to `left_hand/joint_target` & `right_hand/joint_target`, plus workspace and library tools `read`, `write`, `edit`, `bash`, `lib`, `grep`, `find`, `ls`, `device`, `device_stop`, `skill`). Error turns remain visible in context and are masked out of `supervise`.",
+    "interface": "OpenAI-style structured function `tool_calls` paired with `role: \"tool\"` responses containing stdout/JSON receipts and 854x480 RGB observation frames.",
+    "fields": [
+      {
+        "name": "python",
+        "unit": "code_python",
+        "description": "Async Python script submitted to the `exec` tool to inspect camera/joint/pose topics, solve kinematics and visual geometry, and command `pose_target` on `left_arm`/`right_arm` and `joint_target` on `left_hand`/`right_hand`."
+      }
+    ]
+  },
+  "runtime_spec": {
+    "action_granularity": "mixed",
+    "active_vision_tools": true,
+    "helper_api_doc": "Kinex coding-agent harness (Pi runtime + kinex-sim ROS2 Jazzy) controlling dual 7-DoF ROKAE AR5 arms with dual 20-DoF Wuji five-finger dexterous hands in Isaac Sim 5.1 across HandsOn Transfer-16 (both `basic` configuration and V8/V14 workspace library configurations `kinex.lib.bimanual`, `pathcheck`, `sight`, `wuji`) with native HandsOn evaluation verdicts."
+  }
+}
