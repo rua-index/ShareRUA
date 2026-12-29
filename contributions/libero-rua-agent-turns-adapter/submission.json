@@ -1,0 +1,54 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "libero-rua-agent-turns-adapter",
+  "title": "LIBERO RUA Agent Turns v1 (Native Multi-Turn Spatial-CoT JSON Adapter)",
+  "summary": "Reproducible ShareRUA Custom + Adapter indexing all 375 verified successful closed-loop multi-turn RUA episodes (5,001 supervised turns, 4,955 with native <think> spatial-visual reasoning) across all 4 LIBERO suites from the MIT-licensed release Demomasterlqx/libero_rua_data_v1. Reconstructs full multi-turn trajectories from prefix-expanded ms-swift rows so every turn preserves its native <think> reasoning, fenced 7-DoF EEF/gripper delta JSON action, serialized state JSON, and synchronized 512x512 agentview + wrist RGB frames.",
+  "benchmark_id": "libero",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "native_agentic",
+  "cot_source": "native",
+  "dataset_split": "split_by_episode_meta",
+  "training_eligible": true,
+  "environment_domain": "simulation",
+  "contributors": [
+    {
+      "name": "Junhao Chen",
+      "github": "yisuanwang",
+      "hf": "yisuanwang",
+      "affiliation": "SIGS, Tsinghua University"
+    }
+  ],
+  "hf_dataset_id": "Demomasterlqx/libero_rua_data_v1",
+  "hf_revision": "8792f75c96fcf0ebb0c2260346c906a623ebcee3",
+  "source_dataset_url": "https://huggingface.co/datasets/Demomasterlqx/libero_rua_data_v1/tree/8792f75c96fcf0ebb0c2260346c906a623ebcee3",
+  "code_url": "https://huggingface.co/datasets/Demomasterlqx/libero_rua_data_v1",
+  "license": "MIT",
+  "holdout_verified": true,
+  "holdout_statement": "Verified split_by_episode_meta separation following LIBERO holdout rules: all libero_10 (LIBERO-Long, 90 episodes) and all official evaluation initial states (trial_id 0..4 across libero_spatial, libero_object, libero_goal; 107 episodes) are strictly tagged meta.split='eval' (197 eval episodes total), while only libero_spatial, libero_object, and libero_goal episodes with trial_id >= 5 are tagged meta.split='train' (178 train episodes total). Every episode has a unique (suite, task_id, trial_id) layout_id (max 1 episode per layout).",
+  "dataset_meta": {
+    "data_origin": "evaluation_rollout",
+    "rollout_method": "libero_rua_json_delta_agent",
+    "cot_pattern": "stepwise_visual_cot",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "sanitized_native",
+    "success_filter": "success_only",
+    "declared_total_episodes": 375,
+    "harness": "LIBERO MuJoCo/robosuite move-until-settled JSON delta controller",
+    "policy_or_agent": "gpt-6.2-astra closed-loop VLM agent",
+    "environment": "LIBERO Franka Panda tabletop manipulation (spatial, object, goal, libero_10)",
+    "language": "en",
+    "collection_period": "2026-12",
+    "task_families": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ],
+    "source_dataset_name": "Demomasterlqx/libero_rua_data_v1",
+    "upstream_hf_dataset_id": "Demomasterlqx/libero_rua_data_v1",
+    "upstream_hf_revision": "8792f75c96fcf0ebb0c2260346c906a623ebcee3",
+    "source_revision": "8792f75c96fcf0ebb0c2260346c906a623ebcee3",
+    "source_attribution": "Original LIBERO RUA Agent Turns v1 dataset created by Demomasterlqx (https://huggingface.co/datasets/Demomasterlqx/libero_rua_data_v1, MIT license) on the LIBERO benchmark (MIT license). ShareRUA multi-turn reconstruction adapter, physical contract alignment, holdout split enforcement, and 4-suite sample verification contributed by Junhao Chen (SIGS, Tsinghua University).",
+    "notes": "Zero-reupload Custom + Adapter for an upstream Hugging Face dataset hosting native multi-turn RUA trajectories with <think> spatial reasoning and fenced JSON EEF/gripper delta actions. Upstream success.jsonl contains 5,001 prefix-expanded turn rows across 375 verified successful episodes (libero_spatial: 82, libero_object: 111, libero_goal: 92, libero_10: 90) and 22,944 512x512 RGB JPEG frames. converter.py stitches all prefix rows of each meta.episode in turn order so every assistant turn preserves its native <think> block (instead of losing earlier turns' reasoning in ms-swift prefix format). The 4-episode sample spans all 4 LIBERO suites (3 train episodes with trial_id >= 5 from spatial/object/goal + 1 eval episode from libero_10) and verifies both agentview and wrist cameras on every observation turn."
+  }
+}

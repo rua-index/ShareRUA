@@ -1,0 +1,123 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Franka Emika Panda 7-DoF single-arm manipulator with parallel-jaw gripper in MuJoCo / robosuite LIBERO",
+  "execution_paradigm": "direct_action",
+  "scope": "Covers all 375 verified successful multi-turn closed-loop RUA rollouts in Demomasterlqx/libero_rua_data_v1 (success.jsonl, MIT license) spanning LIBERO-Spatial (82), LIBERO-Object (111), LIBERO-Goal (92), and LIBERO-10 (90). Each assistant turn pairs native visual-spatial <think> reasoning with one fenced JSON end-effector and gripper delta command.",
+  "cameras": [
+    {
+      "id": "agentview",
+      "role": "external_third_person",
+      "resolution": "512x512",
+      "notes": "Fixed third-person camera facing the tabletop workspace; robot base is at the top of the image, +x points toward the bottom of the image, and +y points toward the left."
+    },
+    {
+      "id": "wrist",
+      "role": "eye_in_hand",
+      "resolution": "512x512",
+      "notes": "Eye-in-hand camera mounted on the Franka parallel-jaw gripper; with the gripper pointing straight down at yaw 0, +x points toward the top of the image and +y points toward the right."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "libero_robot_base_cm_rad",
+    "notes": "Reported verbatim as a JSON object at the start of every user observation turn before the two synchronized 512x512 camera frames (agentview, wrist). Lengths are in centimeters and Euler angles are in radians.",
+    "fields": [
+      {
+        "name": "arm.x",
+        "shape": [1],
+        "unit": "cm",
+        "description": "End-effector x position in LIBERO robot base frame (cm; +x points downward in agentview)."
+      },
+      {
+        "name": "arm.y",
+        "shape": [1],
+        "unit": "cm",
+        "description": "End-effector y position in LIBERO robot base frame (cm; +y points left in agentview)."
+      },
+      {
+        "name": "arm.z",
+        "shape": [1],
+        "unit": "cm",
+        "description": "End-effector z height in LIBERO robot base frame (cm; +z points upward)."
+      },
+      {
+        "name": "arm.roll",
+        "shape": [1],
+        "unit": "rad",
+        "description": "End-effector roll orientation in radians."
+      },
+      {
+        "name": "arm.pitch",
+        "shape": [1],
+        "unit": "rad",
+        "description": "End-effector pitch orientation in radians."
+      },
+      {
+        "name": "arm.yaw",
+        "shape": [1],
+        "unit": "rad",
+        "description": "End-effector yaw orientation in radians."
+      },
+      {
+        "name": "gripper.width",
+        "shape": [1],
+        "unit": "cm",
+        "description": "Parallel-jaw gripper opening width in centimeters."
+      }
+    ]
+  },
+  "action_spec": {
+    "coordinate_frame": "libero_robot_base_cm_rad",
+    "control_mode": "delta_eef_pose_and_gripper_width_json",
+    "notes": "Each assistant turn ends with exactly one fenced ```json``` block containing relative changes {\"arm\": {\"x\": dx, \"y\": dy, \"z\": dz, \"roll\": droll, \"pitch\": dpitch, \"yaw\": dyaw}, \"gripper\": {\"width\": dwidth}}. Zero leaves a quantity unchanged. The controller executes until targets are reached and the robot is at rest (or contact stops motion), then returns the next observation.",
+    "interface": "Fenced JSON object with nested arm (x, y, z in cm; roll, pitch, yaw in rad) and gripper (width in cm) delta targets.",
+    "fields": [
+      {
+        "name": "arm.x",
+        "shape": [1],
+        "unit": "cm",
+        "description": "Relative delta x command for the end effector in centimeters."
+      },
+      {
+        "name": "arm.y",
+        "shape": [1],
+        "unit": "cm",
+        "description": "Relative delta y command for the end effector in centimeters."
+      },
+      {
+        "name": "arm.z",
+        "shape": [1],
+        "unit": "cm",
+        "description": "Relative delta z command for the end effector in centimeters."
+      },
+      {
+        "name": "arm.roll",
+        "shape": [1],
+        "unit": "rad",
+        "description": "Relative delta roll command for the end effector in radians."
+      },
+      {
+        "name": "arm.pitch",
+        "shape": [1],
+        "unit": "rad",
+        "description": "Relative delta pitch command for the end effector in radians."
+      },
+      {
+        "name": "arm.yaw",
+        "shape": [1],
+        "unit": "rad",
+        "description": "Relative delta yaw command for the end effector in radians."
+      },
+      {
+        "name": "gripper.width",
+        "shape": [1],
+        "unit": "cm",
+        "description": "Signed delta change in parallel-jaw gripper opening width in centimeters (negative closes, positive opens, 0 holds)."
+      }
+    ]
+  },
+  "runtime_spec": {
+    "action_granularity": "high_level_macro_step",
+    "active_vision_tools": false,
+    "helper_api_doc": "LIBERO MuJoCo/robosuite move-until-settled controller executing 7-DoF relative EEF pose (cm/rad) and gripper width (cm) JSON commands with automatic episode termination on task success."
+  }
+}
