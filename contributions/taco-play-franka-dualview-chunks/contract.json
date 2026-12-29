@@ -1,0 +1,123 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "franka_panda_single_arm",
+  "execution_paradigm": "direct_action",
+  "control_frequency_hz": 15.0,
+  "cameras": [
+    {
+      "id": "rgb_static",
+      "role": "external_third_person",
+      "resolution": [
+        200,
+        150
+      ],
+      "notes": "Fixed third-person RGB camera overlooking the real Franka Panda tabletop play kitchen (TACO-Play)"
+    },
+    {
+      "id": "rgb_gripper",
+      "role": "eye_in_hand",
+      "resolution": [
+        84,
+        84
+      ],
+      "notes": "Wrist-mounted eye-in-hand RGB camera attached to the Franka Panda gripper"
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "robot_base",
+    "fields": [
+      {
+        "name": "eef_pos_m",
+        "shape": [
+          3
+        ],
+        "unit": "m",
+        "description": "Franka Panda end-effector XYZ position in robot base frame"
+      },
+      {
+        "name": "eef_euler_rad",
+        "shape": [
+          3
+        ],
+        "unit": "rad",
+        "description": "Franka Panda end-effector roll-pitch-yaw orientation in robot base frame"
+      },
+      {
+        "name": "gripper_state",
+        "shape": [
+          1
+        ],
+        "unit": "normalized",
+        "description": "Continuous Franka parallel-jaw gripper opening state"
+      }
+    ]
+  },
+  "action_spec": {
+    "control_mode": "base_frame_relative_eef_velocity_and_gripper",
+    "coordinate_frame": "robot_base",
+    "horizon_steps_per_turn": 8,
+    "horizon_steps_range": [
+      1,
+      8
+    ],
+    "fields": [
+      {
+        "name": "dx",
+        "shape": [
+          1
+        ],
+        "unit": "normalized_delta",
+        "description": "Scaled relative base-frame X end-effector command"
+      },
+      {
+        "name": "dy",
+        "shape": [
+          1
+        ],
+        "unit": "normalized_delta",
+        "description": "Scaled relative base-frame Y end-effector command"
+      },
+      {
+        "name": "dz",
+        "shape": [
+          1
+        ],
+        "unit": "normalized_delta",
+        "description": "Scaled relative base-frame Z end-effector command"
+      },
+      {
+        "name": "drx",
+        "shape": [
+          1
+        ],
+        "unit": "normalized_delta",
+        "description": "Scaled relative base-frame roll command"
+      },
+      {
+        "name": "dry",
+        "shape": [
+          1
+        ],
+        "unit": "normalized_delta",
+        "description": "Scaled relative base-frame pitch command"
+      },
+      {
+        "name": "drz",
+        "shape": [
+          1
+        ],
+        "unit": "normalized_delta",
+        "description": "Scaled relative base-frame yaw command"
+      },
+      {
+        "name": "gripper",
+        "shape": [
+          1
+        ],
+        "unit": "binary_0_or_1",
+        "description": "Binary parallel-jaw gripper command (1.0 open, 0.0 close)"
+      }
+    ],
+    "notes": "Each assistant turn outputs {\"actions\": [...]} containing up to 8 sequential 15 Hz controller steps (0.533 s per full chunk), preserving exact TACO-Play / Open X-Embodiment LeRobot v3.0 action vectors at 4-decimal precision."
+  }
+}

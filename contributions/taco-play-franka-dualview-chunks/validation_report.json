@@ -1,0 +1,101 @@
+{
+  "schema_version": "sharerua.validation.v1",
+  "status": "PASS",
+  "storage_format": "parquet",
+  "validated_at": "2026-12-29T05:32:33Z",
+  "stats": {
+    "episodes": 1723,
+    "unique_physical_episodes": 1723,
+    "messages": 32737,
+    "assistant_turns": 15507,
+    "supervised_turns": 15507,
+    "masked_assistant_turns": 0,
+    "image_references": 31014,
+    "tool_returned_images": 0,
+    "unique_images_decoded": 31014,
+    "cameras_declared": 2,
+    "contract_has_eef_state": true,
+    "observation_turns_with_state": 15507,
+    "episodes_with_tools": 0,
+    "tool_call_turns": 0,
+    "total_tool_calls": 0,
+    "tool_response_messages": 0,
+    "turns_with_think_rationale": 15507,
+    "avg_rationale_words": 85.8,
+    "json_structured_action_turns": 15507,
+    "unique_tasks": 406,
+    "unique_layouts": 406,
+    "episodes_with_layout_id": 1723,
+    "episodes_missing_layout_id": 0,
+    "max_episodes_per_layout": 5,
+    "layout_cap_limit": 10,
+    "layouts_over_cap": 0,
+    "top_over_cap_layouts": [],
+    "success_episodes": 1723,
+    "outcome_tier_counts": {
+      "success_complete": 1723,
+      "goal_directed_partial": 0,
+      "unlabeled": 0
+    },
+    "split_counts": {
+      "train": 1563,
+      "eval": 160,
+      "unlabeled": 0
+    },
+    "turns_per_episode": {
+      "min": 9,
+      "median": 9,
+      "mean": 9.0,
+      "max": 9
+    },
+    "turn_histogram": {
+      "1": 0,
+      "2-5": 0,
+      "6-10": 1723,
+      "11-20": 0,
+      "21-50": 0,
+      "51+": 0
+    },
+    "avg_images_per_episode": 18.0
+  },
+  "hashes": {
+    "rollouts_jsonl_sha256": "ea3d3833a09367c4ee2af5f8fae7a03f901cb43362f8b31df533e46410c3e5c8",
+    "contract_json_sha256": "1c56cffe52c21aa01a9666bb529ea1d56d35224162a0dfef150b75c36e289d53",
+    "submission_json_sha256": "dbf7cd7ae1f54234857cf73badcebfc14d96e619722a1597a82413efc0569f6e"
+  },
+  "checks": {
+    "chat_roles_and_boundaries": true,
+    "tool_call_pairing_ok": true,
+    "all_referenced_images_decoded": true,
+    "causal_user_anti_leakage": true,
+    "no_host_path_or_prompt_leakage": true,
+    "holdout_split_check": true,
+    "layout_diversity_cap_ok": true,
+    "outcome_tier_separation_ok": true
+  },
+  "errors": [],
+  "error_count": 0,
+  "warnings": [
+    "rollouts.jsonl: legacy loose frames/ layout references 31,014 image files (>20,000); Hugging Face Hub truncates file listings above 100k files and slows cloning—repacking into Parquet shards (`pack_submission.py --format parquet`) is strongly recommended"
+  ],
+  "warning_count": 1,
+  "validation_scope": "full",
+  "parquet_shards": [
+    {
+      "path": "data/train-00000-of-00001.parquet",
+      "split": "train",
+      "episodes": 1563,
+      "images": 28134,
+      "size_bytes": 191392353,
+      "sha256": "893cce5ff81447c4cb572ba38a0be270f34076d8db8904e83acdd4cbabb8be7b"
+    },
+    {
+      "path": "data/eval-00000-of-00001.parquet",
+      "split": "eval",
+      "episodes": 160,
+      "images": 2880,
+      "size_bytes": 19707381,
+      "sha256": "54db1218f6676342785b4c7c440f0d90bd34a4d6c83995a19dd5db4dde457036"
+    }
+  ]
+}
