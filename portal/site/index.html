@@ -2098,12 +2098,12 @@ function buildPreviewDashboard(){
 
 function originLabel(key){
   const zh = {
-    evaluation_rollout:'评测 Rollout', rl_rollout:'RL Rollout', teleop_demo:'遥操作示教',
-    scripted_demo:'脚本/合成示教', public_dataset_conversion:'公开数据整理', other:'其他来源'
+    evaluation_rollout:'评测 Rollout', rl_rollout:'RL Rollout', teleop_demo:'真机遥操作重标',
+    scripted_demo:'仿真示教重标', public_dataset_conversion:'公开源整理 / 重标', other:'原生多轮 / 混合 Rollout'
   };
   const en = {
-    evaluation_rollout:'Eval Rollout', rl_rollout:'RL Rollout', teleop_demo:'Teleop Demo',
-    scripted_demo:'Scripted Demo', public_dataset_conversion:'Public Conversion', other:'Other'
+    evaluation_rollout:'Eval Rollout', rl_rollout:'RL Rollout', teleop_demo:'Teleop Relabeled',
+    scripted_demo:'Scripted Relabeled', public_dataset_conversion:'Public Curation', other:'Native / Mixed Rollout'
   };
   return (LANG==='zh' ? zh : en)[key] || key;
 }
