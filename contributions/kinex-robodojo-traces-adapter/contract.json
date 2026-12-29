@@ -1,0 +1,86 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Dual-Arm ARX-X5 Bimanual Manipulator (two 6-DoF arms with parallel-jaw grippers) in RoboDojo / kinex-sim",
+  "execution_paradigm": "cli_coding_agent",
+  "scope": "Covers the 702 verified successful closed-loop Kinex coding-agent evaluation episodes across all 10 Kinex basic runs and all 42 RoboDojo tasks in stacx-lab/kinex-robodojo-traces (MIT license). Each episode executes multi-turn tool calls (Python `exec` via the `kinex` ROS/device API, `read`, `write`, `edit`, `bash`, `lib`, `grep`, `find`, `ls`) with paired simulator receipts, joint/pose telemetry, and 640x480 RGB camera observations.",
+  "cameras": [
+    {
+      "id": "head_camera",
+      "role": "external_third_person",
+      "resolution": "640x480",
+      "notes": "Fixed overhead Gemini/RGB head camera viewing the bimanual tabletop workspace (`device('head_camera').topic('image')`); captured on demand inside `exec` Python cells."
+    },
+    {
+      "id": "left_camera",
+      "role": "eye_in_hand",
+      "resolution": "640x480",
+      "notes": "Eye-in-hand wrist RGB camera mounted on the left ARX-X5 arm (`device('left_camera').topic('image')`); captured on demand inside `exec` Python cells."
+    },
+    {
+      "id": "right_camera",
+      "role": "eye_in_hand",
+      "resolution": "640x480",
+      "notes": "Eye-in-hand wrist RGB camera mounted on the right ARX-X5 arm (`device('right_camera').topic('image')`); captured on demand inside `exec` Python cells."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "robodojo_arx_x5_world",
+    "notes": "Queried dynamically via `device(<name>).topic('joint_state').next()` and `device(<name>).topic('pose_state').next()` inside `exec` Python cells, alongside `world.now()` simulation time budget (`used_s` / `max_s`) and static URDF/device profiles under `.kinex/devices/`.",
+    "fields": [
+      {
+        "name": "left_arm_joint_state",
+        "shape": [6],
+        "unit": "rad",
+        "description": "6-DoF left ARX-X5 arm joint positions (joint1..joint6) in radians."
+      },
+      {
+        "name": "left_arm_eef_pose",
+        "shape": [7],
+        "unit": "m_and_quaternion_xyzw",
+        "description": "Left arm end-effector pose (position [x,y,z] in meters + quaternion) from pose_state."
+      },
+      {
+        "name": "left_gripper_state",
+        "shape": [1],
+        "unit": "m",
+        "description": "Left parallel-jaw gripper joint/opening state."
+      },
+      {
+        "name": "right_arm_joint_state",
+        "shape": [6],
+        "unit": "rad",
+        "description": "6-DoF right ARX-X5 arm joint positions (joint1..joint6) in radians."
+      },
+      {
+        "name": "right_arm_eef_pose",
+        "shape": [7],
+        "unit": "m_and_quaternion_xyzw",
+        "description": "Right arm end-effector pose (position [x,y,z] in meters + quaternion) from pose_state."
+      },
+      {
+        "name": "right_gripper_state",
+        "shape": [1],
+        "unit": "m",
+        "description": "Right parallel-jaw gripper joint/opening state."
+      }
+    ]
+  },
+  "action_spec": {
+    "coordinate_frame": "robodojo_arx_x5_world",
+    "control_mode": "agent_tool_calls",
+    "notes": "Each assistant turn invokes one or more registered Kinex coding-agent tools (`exec` running async Python scripts over `kinex` device topics/goals for joint and gripper targets, plus workspace inspection/editing tools `read`, `write`, `edit`, `bash`, `lib`, `grep`, `find`, `ls`, `device`, `device_stop`). Tool calls that raised execution errors remain visible in context and are masked out of `supervise`.",
+    "interface": "OpenAI-style structured function `tool_calls` paired with `role: \"tool\"` responses containing stdout/JSON receipts and 640x480 RGB observation frames.",
+    "fields": [
+      {
+        "name": "python",
+        "unit": "code_python",
+        "description": "Python script submitted to the `exec` tool to inspect observations, compute kinematics/vision geometry, and command joint/gripper targets on `left_arm`, `right_arm`, `left_gripper`, and `right_gripper`."
+      }
+    ]
+  },
+  "runtime_spec": {
+    "action_granularity": "mixed",
+    "active_vision_tools": true,
+    "helper_api_doc": "Kinex coding-agent harness (Pi runtime + kinex-sim basic configuration) controlling dual 6-DoF ARX-X5 arms on RoboDojo (joint and gripper targets, RGB head/left/right cameras, no high-level skill library) with native RoboDojo evaluation verdicts."
+  }
+}
