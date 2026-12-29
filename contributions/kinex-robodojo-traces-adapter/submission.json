@@ -1,0 +1,51 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "kinex-robodojo-traces-adapter",
+  "title": "Kinex RoboDojo Coding-Agent Traces (Basic Configuration Adapter)",
+  "summary": "Reproducible ShareRUA Custom + Adapter indexing all 702 verified successful closed-loop coding-agent evaluation episodes (across 10 Kinex basic runs, all 42 RoboDojo tasks, and 202 unique task-layout configurations) from the MIT-licensed release stacx-lab/kinex-robodojo-traces. Preserves the full OpenAI-compatible tool schema, assistant provider reasoning summaries, structured Python `exec` / workspace tool calls, paired simulator receipts, and 640x480 head/wrist RGB observations.",
+  "benchmark_id": "robodojo",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "native_agentic",
+  "cot_source": "native",
+  "dataset_split": "eval",
+  "training_eligible": false,
+  "environment_domain": "simulation",
+  "contributors": [
+    {
+      "name": "Junhao Chen",
+      "github": "yisuanwang",
+      "hf": "yisuanwang",
+      "affiliation": "SIGS, Tsinghua University"
+    }
+  ],
+  "hf_dataset_id": "stacx-lab/kinex-robodojo-traces",
+  "hf_revision": "a8dea5d5dce46ccb5e701c26b1cd20633820ea34",
+  "source_dataset_url": "https://huggingface.co/datasets/stacx-lab/kinex-robodojo-traces/tree/a8dea5d5dce46ccb5e701c26b1cd20633820ea34",
+  "code_url": "https://github.com/stacx-lab/kinex",
+  "license": "MIT",
+  "holdout_verified": true,
+  "holdout_statement": "All episodes in stacx-lab/kinex-robodojo-traces are evaluated on RoboDojo's official evaluation layouts (native layout order, layouts 0..9 across all 42 tasks). Accordingly, the entire contribution is strictly separated into dataset_split='eval' with training_eligible=false. Filtering to the 10 Kinex basic runs yields 702 verified successful episodes across 202 unique (task, variant, layout) keys with max 10 episodes per layout.",
+  "dataset_meta": {
+    "data_origin": "evaluation_rollout",
+    "rollout_method": "kinex_basic_python_agent",
+    "cot_pattern": "code_execution_trace",
+    "execution_paradigm": "cli_coding_agent",
+    "trace_fidelity": "sanitized_native",
+    "success_filter": "success_only",
+    "declared_total_episodes": 702,
+    "harness": "Kinex coding agent (Pi runtime + kinex-sim basic configuration: joint/gripper targets + RGB cameras)",
+    "policy_or_agent": "GPT-6.3 Astra & GPT-6.2 Astra (medium/high/xhigh reasoning efforts, full/minimal prompts)",
+    "environment": "RoboDojo Dual-Arm ARX-X5 bimanual tabletop manipulation (42 tasks)",
+    "language": "en",
+    "collection_period": "2026-12",
+    "task_families": [
+      "robodojo_42_tasks"
+    ],
+    "source_dataset_name": "stacx-lab/kinex-robodojo-traces",
+    "upstream_hf_dataset_id": "stacx-lab/kinex-robodojo-traces",
+    "upstream_hf_revision": "a8dea5d5dce46ccb5e701c26b1cd20633820ea34",
+    "source_revision": "a8dea5d5dce46ccb5e701c26b1cd20633820ea34",
+    "source_attribution": "Original Kinex RoboDojo evaluation traces created by stacx-lab (https://huggingface.co/datasets/stacx-lab/kinex-robodojo-traces, MIT license) using Kinex (https://github.com/stacx-lab/kinex) on RoboDojo. ShareRUA adapter, physical contract alignment, error-turn supervision masking, and 4-task sample verification contributed by Junhao Chen (SIGS, Tsinghua University).",
+    "notes": "Zero-reupload Custom + Adapter for an upstream Hugging Face dataset hosting native closed-loop coding-agent RUA traces on RoboDojo. Across the 10 Kinex basic runs in site/results.json (excluding the 3 Codex CLI RoboBridge comparison runs so the adapter keeps a single homogeneous Kinex harness contract and satisfies <=10 episodes/layout), 702 of 927 evaluated episodes pass RoboDojo's native verdict check (score=100.0) across all 42 RoboDojo tasks and 202 unique (task, variant, layout) configurations (max 10/layout). Assistant turns whose tool call returned an error remain visible in context and are excluded from `supervise`. The 4-episode sample spans 4 distinct RoboDojo tasks (general-pickup, align-blocks, match-and-pick-from-conveyor, press-by-number) across 3 Kinex runs (basic-astra62-xhigh, basic-minimal-astra63-medium, basic-full-astra63-medium)."
+  }
+}
