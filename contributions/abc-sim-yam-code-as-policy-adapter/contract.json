@@ -1,0 +1,86 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Bimanual dual 6-DoF YAM arms with parallel-jaw grippers in MuJoCo ABC-Sim",
+  "execution_paradigm": "code_as_policy",
+  "scope": "Covers the 8,340 verified successful closed-loop SFT+GRPO policy rollouts in the selfwin split of binhpham/abc-code-as-policy (Apache-2.0). Every assistant turn outputs a decision-time visual-spatial reasoning plan paired with one Python cell executed in a persistent MuJoCo ABC-Sim interpreter.",
+  "cameras": [
+    {
+      "id": "top",
+      "role": "external_third_person",
+      "resolution": "640x480",
+      "notes": "Uncalibrated overhead camera mounted above and behind the arm bases looking forward and down; +x forward points roughly up and +y left points roughly left in the image. Always returned automatically after reset and after each Python cell."
+    },
+    {
+      "id": "left_wrist",
+      "role": "eye_in_hand",
+      "resolution": "640x480",
+      "notes": "Wrist camera mounted on the left YAM arm looking at the gripper fingers; captured on demand via show(robot.look('left_wrist'), label)."
+    },
+    {
+      "id": "right_wrist",
+      "role": "eye_in_hand",
+      "resolution": "640x480",
+      "notes": "Wrist camera mounted on the right YAM arm looking at the gripper fingers; captured on demand via show(robot.look('right_wrist'), label)."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "workspace_table_base",
+    "notes": "Right-handed workspace frame W in metres: +x forward across the table away from the arm bases, +y to the robot's left (left arm at +y, right arm at -y), +z up; z=0 is the table surface, x=0 is the line through both arm bases, y=0 is midway between them. Reported in every initial user observation and every post-cell tool receipt alongside motion tracking error and remaining physics-step budget.",
+    "fields": [
+      {
+        "name": "left_arm_eef_pos_m",
+        "shape": [3],
+        "unit": "m",
+        "description": "Left arm grasp-point (tool position centered between finger pads) [x, y, z] in workspace frame W."
+      },
+      {
+        "name": "left_arm_eef_quat_wxyz",
+        "shape": [4],
+        "unit": "quaternion_wxyz",
+        "description": "Left arm tool orientation quaternion (w, x, y, z) in workspace frame W."
+      },
+      {
+        "name": "left_gripper_open",
+        "shape": [1],
+        "unit": "normalized_0_to_1",
+        "description": "Left parallel-jaw gripper opening fraction (0.0 = fully closed, 1.0 = fully open), accompanied by fingertip width in mm."
+      },
+      {
+        "name": "right_arm_eef_pos_m",
+        "shape": [3],
+        "unit": "m",
+        "description": "Right arm grasp-point (tool position centered between finger pads) [x, y, z] in workspace frame W."
+      },
+      {
+        "name": "right_arm_eef_quat_wxyz",
+        "shape": [4],
+        "unit": "quaternion_wxyz",
+        "description": "Right arm tool orientation quaternion (w, x, y, z) in workspace frame W."
+      },
+      {
+        "name": "right_gripper_open",
+        "shape": [1],
+        "unit": "normalized_0_to_1",
+        "description": "Right parallel-jaw gripper opening fraction (0.0 = fully closed, 1.0 = fully open), accompanied by fingertip width in mm."
+      }
+    ]
+  },
+  "action_spec": {
+    "coordinate_frame": "workspace_table_base",
+    "control_mode": "agent_tool_calls",
+    "notes": "Each assistant turn invokes the stateful `python` tool with one Python cell executed in a per-episode persistent interpreter (numpy and math preloaded). Cells control both YAM arms via `robot.move`, `robot.gripper`, `robot.state`, `robot.look`, `robot.wait`, `show`, `Pose`, `top_down`, and terminate via `done(summary)`.",
+    "interface": "Stateful Python code-as-policy cells executed via the `python` tool call; variable-length programs rather than fixed numeric action vectors.",
+    "fields": [
+      {
+        "name": "code",
+        "unit": "code_python",
+        "description": "Executable Python cell submitted to the persistent MuJoCo ABC-Sim robot interpreter (`robot.move`, `robot.gripper`, `robot.look`, `show`, `done`)."
+      }
+    ]
+  },
+  "runtime_spec": {
+    "action_granularity": "mixed",
+    "active_vision_tools": true,
+    "helper_api_doc": "Persistent Python REPL controlling dual 6-DoF YAM arms in MuJoCo ABC-Sim (`robot.move`, `robot.gripper`, `robot.state`, `robot.look`, `show`, `done`) with workspace-frame metre positions, wxyz quaternions, 0..1 gripper openings, and 0..1000 normalized image coordinates."
+  }
+}
