@@ -1,0 +1,51 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "zdtaichu-robotwin-code-as-policy-adapter",
+  "title": "ZDTaichu5.1 RoboTwin Code-as-Policy Rollouts (Success Subset Adapter)",
+  "summary": "Reproducible ShareRUA Custom + Adapter indexing all 3,000 verified successful closed-loop multi-turn RUA episodes (43,994 native 320x240 RGB frames, 72,390 reasoning turns, and 54,873 native per-turn supervised assistant turns across all 50 RoboTwin 2.0 tasks and 3,000 unique scenes) from the CC-BY-NC-4.0 release TaichuAI/ZDTaichu5.1-RUA-SFT (`data/robotwin/success/`). Preserves native visual-spatial chain-of-thought reasoning, structured `python`/`finish` tool calls, paired simulator receipts, active camera views, and per-turn `train` loss masks.",
+  "benchmark_id": "robotwin",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "native_agentic",
+  "cot_source": "native",
+  "dataset_split": "train",
+  "training_eligible": true,
+  "environment_domain": "simulation",
+  "contributors": [
+    {
+      "name": "Junhao Chen",
+      "github": "yisuanwang",
+      "hf": "yisuanwang",
+      "affiliation": "SIGS, Tsinghua University"
+    }
+  ],
+  "hf_dataset_id": "TaichuAI/ZDTaichu5.1-RUA-SFT",
+  "hf_revision": "e3c675bdc173602f71ea0a5b638a683747d8c50a",
+  "source_dataset_url": "https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT/tree/e3c675bdc173602f71ea0a5b638a683747d8c50a",
+  "code_url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+  "license": "CC-BY-NC-4.0",
+  "holdout_verified": true,
+  "holdout_statement": "Upstream ZDTaichu5.1-RUA-SFT documentation and metadata/stats.json verify that the RoboTwin subset is strictly sampled from `demo_randomized` training scenes disjoint from the official RoboTwin evaluation manifest (training seeds in the 200xxx-201xxx range, disjoint from fast eval seeds 100000-100004). Across all 3,000 verified successful episodes, there are 3,000 unique (task_id, seed) scenes (max 1 episode per layout, well under the 10/layout cap).",
+  "dataset_meta": {
+    "data_origin": "public_dataset_conversion",
+    "rollout_method": "zdtaichu_robotwin_code_as_policy",
+    "cot_pattern": "code_execution_trace",
+    "execution_paradigm": "code_as_policy",
+    "trace_fidelity": "sanitized_native",
+    "success_filter": "success_only",
+    "declared_total_episodes": 3000,
+    "harness": "ZDTaichu5.1 persistent sandboxed Python REPL (`RobotwinRobot` on ALOHA-AgileX + optional frozen LingBot-VLA skill helper)",
+    "policy_or_agent": "ZDTaichu5.1 RUA SFT trajectory collection agent (multi-turn reasoning + python/finish tool calls)",
+    "environment": "RoboTwin 2.0 ALOHA-AgileX dual-arm tabletop manipulation (all 50 tasks, demo_randomized)",
+    "language": "en",
+    "collection_period": "2026-12",
+    "task_families": [
+      "robotwin_50_tasks"
+    ],
+    "source_dataset_name": "TaichuAI/ZDTaichu5.1-RUA-SFT",
+    "upstream_hf_dataset_id": "TaichuAI/ZDTaichu5.1-RUA-SFT",
+    "upstream_hf_revision": "e3c675bdc173602f71ea0a5b638a683747d8c50a",
+    "source_revision": "e3c675bdc173602f71ea0a5b638a683747d8c50a",
+    "source_attribution": "Original ZDTaichu5.1-RUA-SFT dataset created by Taichu-AI (https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT, https://github.com/Taichu-AI/ZDTaichu5.1-4B, CC-BY-NC-4.0) on RoboTwin 2.0. ShareRUA adapter, structured OpenAI tool-call conversion, native per-turn train-mask alignment, physical contract documentation, and 5-task sample verification contributed by Junhao Chen (SIGS, Tsinghua University).",
+    "notes": "Zero-reupload Custom + Adapter for an upstream Hugging Face WebDataset TAR release hosting native multi-turn Code-as-Policy RUA trajectories on RoboTwin 2.0. Indexes the complete `data/robotwin/success/` split (10 TAR shards: train-00000.tar .. train-00009.tar; 3,000 verified environment_success=true episodes across all 50 RoboTwin tasks, 14-63 episodes per task, 3,000 unique scenes, 43,994 native 320x240 RGB frames, 72,390 reasoning turns, 54,873 supervised train=1 turns; 2,604 episodes with frozen lingbot_act VLA skill helper enabled and 396 pure code-as-policy episodes). Upstream `Images returned by tool call <id> ...` follow-up messages are merged cleanly into their paired `role: tool` receipts so step-0 observations always carry all 3 declared cameras (head_camera, left_wrist, right_wrist). The 5-episode sample spans 5 distinct RoboTwin tasks (place_object_stand, place_cans_plasticbox, move_stapler_pad, place_mouse_pad, open_microwave), exercising both pure code-as-policy and VLA-assisted code-as-policy rollouts."
+  }
+}
