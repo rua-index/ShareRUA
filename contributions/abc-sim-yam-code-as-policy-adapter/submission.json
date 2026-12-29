@@ -1,0 +1,55 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "abc-sim-yam-code-as-policy-adapter",
+  "title": "ABC-Sim Dual-YAM Code-as-Policy Closed-Loop Rollouts (Self-Win Adapter)",
+  "summary": "Reproducible ShareRUA Custom + Adapter indexing 8,340 verified successful closed-loop bimanual YAM Code-as-Policy rollouts (66,299 native 640x480 RGB frames across 5 manipulation families and 5 curriculum rungs) from the Apache-2.0 release binhpham/abc-code-as-policy (selfwin split). Each multi-turn episode preserves decision-time visual-spatial reasoning and stateful Python cells executed in MuJoCo ABC-Sim with paired simulator receipts and active wrist/top camera observations.",
+  "benchmark_id": "custom_abc_sim_yam",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "native_agentic",
+  "cot_source": "native",
+  "dataset_split": "train",
+  "training_eligible": true,
+  "environment_domain": "simulation",
+  "contributors": [
+    {
+      "name": "Junhao Chen",
+      "github": "yisuanwang",
+      "hf": "yisuanwang",
+      "affiliation": "SIGS, Tsinghua University"
+    }
+  ],
+  "hf_dataset_id": "binhpham/abc-code-as-policy",
+  "hf_revision": "f89b5675fbc65cc7097fd1b821c5b9dfd209d69c",
+  "source_dataset_url": "https://huggingface.co/datasets/binhpham/abc-code-as-policy/tree/f89b5675fbc65cc7097fd1b821c5b9dfd209d69c",
+  "code_url": "https://github.com/pham-tuan-binh/abc-code-as-policy",
+  "license": "Apache-2.0",
+  "holdout_verified": true,
+  "holdout_statement": "Upstream checks/validation.json and selfwin generation records verify that selfwin rollouts were collected on fresh training scenes with zero scene-seed overlap against all five evaluation splits in eval_items (fixed_eval, fixed_rungs2, fixed_full, fresh_eval_s1, fresh_heldout_s1). Every episode carries a unique (task, seed) layout_id (max 1 episode per layout).",
+  "dataset_meta": {
+    "data_origin": "rl_rollout",
+    "rollout_method": "abc_code_as_policy_selfwin",
+    "cot_pattern": "code_execution_trace",
+    "execution_paradigm": "code_as_policy",
+    "trace_fidelity": "sanitized_native",
+    "success_filter": "success_only",
+    "declared_total_episodes": 8340,
+    "harness": "MuJoCo ABC-Sim persistent Python REPL (minimal_v2_unaided)",
+    "policy_or_agent": "gemma-4-26B-A4B-abc-code-as-policy (SFT + GRPO closed-loop rollouts)",
+    "environment": "MuJoCo ABC-Sim dual 6-DoF YAM tabletop manipulation",
+    "language": "en",
+    "collection_period": "2026-12",
+    "task_families": [
+      "clutter",
+      "relative",
+      "bottles",
+      "spell",
+      "handover"
+    ],
+    "source_dataset_name": "binhpham/abc-code-as-policy",
+    "upstream_hf_dataset_id": "binhpham/abc-code-as-policy",
+    "upstream_hf_revision": "f89b5675fbc65cc7097fd1b821c5b9dfd209d69c",
+    "source_revision": "f89b5675fbc65cc7097fd1b821c5b9dfd209d69c",
+    "source_attribution": "Original ABC Code-as-Policy dataset and closed-loop rollouts created by Binh Pham (binhpham/abc-code-as-policy, Apache-2.0), built on Amazon FAR ABC-Sim (amazon-far/abc, Apache-2.0) and MuJoCo (Apache-2.0). ShareRUA adapter, physical contract alignment, and 5-family sample verification contributed by Junhao Chen (SIGS, Tsinghua University).",
+    "notes": "Zero-reupload Custom + Adapter for an upstream Hugging Face dataset hosting native closed-loop Code-as-Policy RUA trajectories. Upstream selfwin split holds 8,340 verified successful episodes (filtered from 18,926 fresh-scene closed-loop rollouts by correct done() completion within median subtask turn budget) across 38 Parquet shards and 66,299 native 640x480 PNG frames (clutter: 1,656; relative: 2,233; bottles: 1,417; spell: 1,097; handover: 1,937; rungs: reach_above 3,491, reach 2,964, touch 1,094, grasp_lift 671, carry_to 120). The 5-episode sample spans all 5 task families and exercises all 3 cameras (top, left_wrist, right_wrist). Note: initial reset turns show only the overhead `top` camera while wrist cameras are actively queried via `show(robot.look(...))` inside Python tool cells."
+  }
+}
