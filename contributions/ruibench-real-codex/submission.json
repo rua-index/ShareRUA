@@ -11,28 +11,28 @@
   "training_eligible": false,
   "contributors": [
     {
-      "name": "Yanzhe Chen",
-      "github": "ChenAnno",
-      "hf": "YanzheChen",
-      "affiliation": "Show Lab, NUS"
-    },
-    {
-      "name": "Zhijun Cao",
+      "name": "RUIBench Team",
       "github": "AaronCaoZJ",
       "hf": "aaroncaozj",
-      "affiliation": "Show Lab, NUS"
-    },
-    {
-      "name": "Zechen Bai",
-      "github": "JosephPai",
-      "hf": "ZechenBai",
-      "affiliation": "Show Lab, NUS"
-    },
-    {
-      "name": "Wenzheng Zeng",
-      "github": "wenzhengzeng",
-      "hf": "wenzhengzeng",
-      "affiliation": "Show Lab, NUS"
+      "affiliation": "Show Lab, NUS",
+      "members": [
+        {
+          "name": "Yanzhe Chen",
+          "github": "ChenAnno"
+        },
+        {
+          "name": "Zhijun Cao",
+          "github": "AaronCaoZJ"
+        },
+        {
+          "name": "Zechen Bai",
+          "github": "JosephPai"
+        },
+        {
+          "name": "Wenzheng Zeng",
+          "github": "wenzhengzeng"
+        }
+      ]
     }
   ],
   "hf_dataset_id": "aaroncaozj/RUIBench-ShareRUA-Real-Codex",
