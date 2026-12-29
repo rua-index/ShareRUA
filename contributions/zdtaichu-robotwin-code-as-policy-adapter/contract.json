@@ -1,0 +1,103 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "ALOHA-AgileX dual-arm robot (two 6-DoF arms with parallel-jaw grippers) in RoboTwin 2.0",
+  "execution_paradigm": "code_as_policy",
+  "scope": "Covers the 3,000 verified successful multi-turn Code-as-Policy rollouts in the RoboTwin success subset (data/robotwin/success/train-00000.tar through train-00009.tar) of TaichuAI/ZDTaichu5.1-RUA-SFT (CC-BY-NC-4.0). Spans all 50 RoboTwin 2.0 tasks across 3,000 unique demo_randomized training scenes (disjoint from evaluation seeds). Every assistant turn emits native chain-of-thought reasoning (`reasoning_content`) paired with structured `python` notebook cells or a `finish` call, plus native per-turn `train` supervision masks.",
+  "cameras": [
+    {
+      "id": "head_camera",
+      "role": "external_third_person",
+      "resolution": "320x240",
+      "notes": "Fixed overhead table camera (`robo.image('head')`, `robo.show('head')`) viewing the entire dual-arm tabletop workspace; left arm sits at negative x (left of image). Always attached at step 0 and queryable on demand alongside per-pixel world-frame coordinates (`robo.world_map('head')`)."
+    },
+    {
+      "id": "left_wrist",
+      "role": "eye_in_hand",
+      "resolution": "320x240",
+      "notes": "Eye-in-hand RGB camera mounted on the left ALOHA-AgileX wrist (`robo.image('left_wrist')`, `robo.show('left_wrist')`). Attached at step 0 and actively requested during grasping/placement cells."
+    },
+    {
+      "id": "right_wrist",
+      "role": "eye_in_hand",
+      "resolution": "320x240",
+      "notes": "Eye-in-hand RGB camera mounted on the right ALOHA-AgileX wrist (`robo.image('right_wrist')`, `robo.show('right_wrist')`). Attached at step 0 and actively requested during grasping/placement cells."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "robotwin_world_table",
+    "notes": "Right-handed RoboTwin world frame in metres and radians: x runs across the table (left arm at negative x, right arm at positive x), y points away from the robot towards the far edge of the table, z points upward (table surface median z ~0.71-0.74 m). Both EEF wrist link poses and TCP gripper-centre positions (offset EEF_TO_TCP_M = 0.12 m along ArmState.approach) are reported in the initial task card and returned on demand by `robo.state()`.",
+    "fields": [
+      {
+        "name": "left_arm_eef_pos_m",
+        "shape": [3],
+        "unit": "m",
+        "description": "Left arm EEF (wrist link) position [x, y, z] in the RoboTwin world frame."
+      },
+      {
+        "name": "left_arm_eef_quat_wxyz",
+        "shape": [4],
+        "unit": "quaternion_wxyz",
+        "description": "Left arm EEF unit orientation quaternion [w, x, y, z] in the RoboTwin world frame."
+      },
+      {
+        "name": "left_arm_tcp_pos_m",
+        "shape": [3],
+        "unit": "m",
+        "description": "Left gripper centre (TCP) position [x, y, z], 0.12 m ahead of EEF along the approach axis."
+      },
+      {
+        "name": "left_gripper_open",
+        "shape": [1],
+        "unit": "normalized_0_to_1",
+        "description": "Left parallel-jaw gripper opening command in [0, 1] (1.0 = robo.OPEN, 0.0 = robo.CLOSE)."
+      },
+      {
+        "name": "right_arm_eef_pos_m",
+        "shape": [3],
+        "unit": "m",
+        "description": "Right arm EEF (wrist link) position [x, y, z] in the RoboTwin world frame."
+      },
+      {
+        "name": "right_arm_eef_quat_wxyz",
+        "shape": [4],
+        "unit": "quaternion_wxyz",
+        "description": "Right arm EEF unit orientation quaternion [w, x, y, z] in the RoboTwin world frame."
+      },
+      {
+        "name": "right_arm_tcp_pos_m",
+        "shape": [3],
+        "unit": "m",
+        "description": "Right gripper centre (TCP) position [x, y, z], 0.12 m ahead of EEF along the approach axis."
+      },
+      {
+        "name": "right_gripper_open",
+        "shape": [1],
+        "unit": "normalized_0_to_1",
+        "description": "Right parallel-jaw gripper opening command in [0, 1] (1.0 = robo.OPEN, 0.0 = robo.CLOSE)."
+      }
+    ]
+  },
+  "action_spec": {
+    "coordinate_frame": "robotwin_world_table",
+    "control_mode": "agent_tool_calls",
+    "notes": "Each assistant turn calls either `python(code)` to execute one stateful notebook cell on the live `RobotwinRobot` simulator (`robo.move_to`, `robo.gripper`, `robo.state`, `robo.image`, `robo.world_map`, `robo.query_world_map`, `robo.show`, `display`, and optional frozen `lingbot_act` VLA chunks when `vla_enabled=true`) or `finish(status, summary)` once the benchmark predicate terminates.",
+    "interface": "Stateful Python code-as-policy cells executed via OpenAI-compatible `python` and `finish` tool calls; variable-length programs and motion primitives rather than fixed numeric action vectors.",
+    "fields": [
+      {
+        "name": "code",
+        "unit": "code_python",
+        "description": "Executable Python cell submitted via `python(code)` to the persistent sandboxed RoboTwin interpreter."
+      },
+      {
+        "name": "status",
+        "unit": "enum_success_failure_stuck",
+        "description": "Episode completion status submitted to `finish(status, summary)`."
+      }
+    ]
+  },
+  "runtime_spec": {
+    "action_granularity": "mixed",
+    "active_vision_tools": true,
+    "helper_api_doc": "Persistent sandboxed Python session bound to `robo` (RobotwinRobot on ALOHA-AgileX in RoboTwin 2.0): `robo.move_to`, `robo.gripper`, `robo.state`, `robo.image`, `robo.world_map`, `robo.query_world_map`, `robo.show`, `display`, optional frozen `lingbot_act(chunks)` VLA skill helper, and `finish(status, summary)`."
+  }
+}
