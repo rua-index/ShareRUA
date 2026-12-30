@@ -2,7 +2,7 @@
   "schema_version": "sharerua.submission.v1",
   "slug": "mobilerua-robotagentbench-verified-adapter",
   "title": "MobileRUA RobotAgentBench five-dimension verified execution adapter",
-  "summary": "Five full-score held-out AgiBot G1 episodes across discovery, manipulation, reasoning, recovery and robustness, from the public MIT MobileRUA evaluation release. Reproducible zero-reupload adapter preserves native public tool calls, primitive commands, paired receipts and decision-time observations.",
+  "summary": "Five full-score held-out AgiBot G1 episodes across discovery, manipulation, reasoning, recovery and robustness, from the public MIT MobileRUA evaluation release. Reproducible adapter with a lightweight preview and no raw dataset re-upload preserves native public tool calls, primitive commands, paired receipts and decision-time observations.",
   "benchmark_id": "custom_robotagentbench",
   "contribution_type": "public_dataset_conversion",
   "source_track": "native_agentic",
@@ -14,11 +14,10 @@
     {
       "name": "Anas Bedraoui",
       "github": "AnasBedr",
-      "affiliation": "Human Genetics Department, College of Sciences, University of Texas Rio Grande Valley, Brownsville, TX, USA"
+      "affiliation": "University of Texas Rio Grande Valley"
     }
   ],
-  "hf_dataset_id": "MobileRUA/MobileRUA-Dataset",
-  "hf_revision": "88db72880a9cd36203ae972e388152e51e101b08",
+  "hf_dataset_id": "anasbedr/mobilerua-robotagentbench-verified-adapter",
   "source_dataset_url": "https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/88db72880a9cd36203ae972e388152e51e101b08",
   "license": "MIT",
   "holdout_verified": true,
@@ -45,5 +44,6 @@
     "upstream_hf_revision": "88db72880a9cd36203ae972e388152e51e101b08",
     "source_attribution": "Original trajectories and skill manual: MobileRUA Authors, copyright 2026, MIT. See https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/88db72880a9cd36203ae972e388152e51e101b08/LICENSE and THIRD_PARTY_NOTICES.md. Adapter and independent integrity/fidelity checks by Anas Bedraoui with AI assistance; no claim of original data collection.",
     "notes": "Five full-score episodes ep010, ep021, ep059, ep072, ep097. Native success and full score cross-checked against both index and official result; explicit evaluation_valid=false excluded, null is unasserted (not interpreted as independently validated). Each decision has an unambiguous observation ID; source ep027 and ep057 have repeated IDs so are not included. Verified archive SHA256, internal manifest, decision image hashes, chronological public-call groups, literal primitive code and receipt alignment. The adapter intentionally does not claim the whole 100 episodes or original wire transcript; no reasoning text was fabricated. Optional navigation map absent in the stationary recovery trace, no invented images. Error/unsuccessful call turns remain in context but are not supervised. Simulation replay not performed: the upstream simulator/assets are not included in the release. Original source data remains untouched."
-  }
+  },
+  "hf_revision": "4cae6f84db4d38367c64fcb44ccc1fb512abc5ad"
 }
