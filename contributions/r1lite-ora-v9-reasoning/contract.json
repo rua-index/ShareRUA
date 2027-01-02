@@ -1,0 +1,97 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Galaxea R1 Lite",
+  "execution_paradigm": "direct_action",
+  "control_frequency_hz": 30,
+  "cameras": [
+    {
+      "id": "head",
+      "role": "head_mounted",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "left_wrist",
+      "role": "eye_in_hand",
+      "resolution": [
+        640,
+        480
+      ]
+    },
+    {
+      "id": "right_wrist",
+      "role": "eye_in_hand",
+      "resolution": [
+        640,
+        480
+      ]
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "torso_link3",
+    "fields": [
+      {
+        "name": "eef_pos_m",
+        "shape": [
+          2,
+          3
+        ],
+        "unit": "m",
+        "description": "Measured XYZ, left arm then right arm."
+      },
+      {
+        "name": "eef_rot6d",
+        "shape": [
+          2,
+          6
+        ],
+        "unit": "rotation_matrix_columns",
+        "description": "First two columns of the absolute rotation matrix, each read top to bottom, left then right."
+      },
+      {
+        "name": "gripper_close",
+        "shape": [
+          2
+        ],
+        "unit": "normalized_0_to_1",
+        "description": "Measured closure, left then right. 1 minus the clipped raw opening divided by 100. Zero is open."
+      }
+    ]
+  },
+  "action_spec": {
+    "control_mode": "delta_eef_pose",
+    "coordinate_frame": "torso_link3",
+    "horizon_steps_per_turn": 5,
+    "fields": [
+      {
+        "name": "eef_delta_m",
+        "shape": [
+          2,
+          3
+        ],
+        "unit": "m",
+        "description": "Future measured XYZ minus the action observation anchor, left then right."
+      },
+      {
+        "name": "eef_delta_rot6d",
+        "shape": [
+          2,
+          6
+        ],
+        "unit": "rotation_matrix_columns",
+        "description": "First two columns of R_future times R_anchor transposed, left then right."
+      },
+      {
+        "name": "gripper_close",
+        "shape": [
+          2
+        ],
+        "unit": "normalized_0_to_1",
+        "description": "Absolute commanded closure, left then right. Zero is open and one is closed."
+      }
+    ],
+    "description": "A reasoning turn carries a reobserve marker and no motor target. The next observation at frame a anchors the five targets in steps for a+5 through a+9. fsq_ids holds the original five Ora FSQ codes for the same block. Each step uses the same anchor. Gaps between event pairs are intentional."
+  }
+}

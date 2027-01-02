@@ -1,0 +1,48 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "r1lite-ora-v9-reasoning",
+  "title": "R1 Lite · English keyframe reasoning for nine bimanual tasks",
+  "summary": "850 successful Galaxea R1 Lite demonstrations span nine household tasks. Each of 12,182 English rationales is paired with three synchronized camera views at the reasoning frame and again at the next action observation. Five-step end-effector targets and the original Ora FSQ codes accompany each pair.",
+  "benchmark_id": "real_bimanual",
+  "source_track": "offline_demo_converted",
+  "cot_source": "retrospective_synthetic",
+  "contribution_type": "new_dataset",
+  "contributors": [
+    {
+      "name": "ShareRUA Maintainers",
+      "github": "rua-index",
+      "affiliation": "StarVLA Community"
+    }
+  ],
+  "hf_dataset_id": "shareRUA/r1lite-ora-v9-reasoning",
+  "license": "other",
+  "dataset_split": "train",
+  "training_eligible": true,
+  "holdout_verified": true,
+  "holdout_statement": "All nine source collections label the full episode ranges as train. Only these lab demonstrations were included. No official RoboChallenge evaluation data were used.",
+  "dataset_meta": {
+    "data_origin": "teleop_demo",
+    "rollout_method": "human_teleop",
+    "policy_or_agent": "Human operator",
+    "cot_pattern": "keyframe_rationale",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "offline_converted",
+    "outcome_tier": "success_complete",
+    "environment": "real_bimanual",
+    "task_families": [
+      "bread",
+      "drawer",
+      "fruit",
+      "lunchbox",
+      "plates",
+      "sorting",
+      "towel",
+      "trash",
+      "water"
+    ],
+    "language": "en",
+    "success_filter": "success_only",
+    "cot_pattern_note": "All Ora-style rationales are English translations of the offline Chinese V9 annotations. Task instructions and system prompts remain in Chinese. Each rationale stays at its source frame, five frames before the following action observation.",
+    "notes": "The contributor confirmed that all 850 demonstrations succeeded. This keyframe export keeps every reasoning event and its next action block. The reobserve marker denotes a transition without a motor prediction. Layout IDs conservatively group by task because the source gives no placement IDs. Private review only."
+  }
+}
