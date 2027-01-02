@@ -9,9 +9,14 @@
   "contribution_type": "public_dataset_conversion",
   "contributors": [
     {
+      "name": "PEAR LIBERO rollouts (eddykang06)",
+      "role": "Original data"
+    },
+    {
       "name": "ShareRUA Maintainers",
       "github": "rua-index",
-      "affiliation": "StarVLA Community"
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion and validation"
     }
   ],
   "hf_dataset_id": "shareRUA/libero-pear27b-rollout",
@@ -27,7 +32,7 @@
     "cot_pattern": "stepwise_visual_cot",
     "success_filter": "success_only",
     "source_dataset_name": "eddykang06/qwen3.8-27b-pear-libero-rollouts",
-    "source_attribution": "eddykang06, PEAR LIBERO rollouts.",
+    "source_attribution": "eddykang06 published the Qwen3.8-27B-PEAR teacher rollouts on LIBERO. ShareRUA Maintainers (StarVLA Community) selected successful trajectories, reconstructed the camera views, corrected numerical references in 138 rationales, and validated the conversion.",
     "policy_or_agent": "Qwen3.8-27B-PEAR",
     "task_families": [
       "LIBERO-Goal",
@@ -38,5 +43,6 @@
     "environment": "libero",
     "language": "en",
     "notes": "Decoded 940 successful PEAR-27B trajectories, reconstructed both camera views from the image tensors, and corrected numerical references in 138 rationales without changing the corresponding actions. [Previous layout and original files](https://huggingface.co/datasets/shareRUA/libero-pear27b-rollout/tree/32a3312169cba8ba0789a2048c69a5184a29019b). [Original JSONL and camera frames](https://huggingface.co/datasets/shareRUA/libero-pear27b-rollout/tree/84d16b422a88baa3e12760d3e556d34f58616b6b)."
-  }
+  },
+  "hf_revision": "e2ae33f0f072fbedbfaf8ddfd230d9e4ab0b09d1"
 }
