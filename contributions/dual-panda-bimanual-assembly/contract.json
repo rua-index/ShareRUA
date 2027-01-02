@@ -1,0 +1,159 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "dual_franka_panda_parallel_grippers",
+  "control_frequency_hz": 100.0,
+  "execution_paradigm": "direct_action",
+  "cameras": [
+    {
+      "id": "front",
+      "role": "external_third_person",
+      "resolution": [
+        640,
+        480
+      ],
+      "fps": 25
+    },
+    {
+      "id": "left_wrist",
+      "role": "eye_in_hand",
+      "resolution": [
+        640,
+        480
+      ],
+      "fps": 25
+    },
+    {
+      "id": "right_wrist",
+      "role": "eye_in_hand",
+      "resolution": [
+        640,
+        480
+      ],
+      "fps": 25
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "world",
+    "fields": [
+      {
+        "name": "joint_pos_rad",
+        "shape": [
+          14
+        ],
+        "unit": "rad",
+        "description": "Measured Panda J1 to J7 on the left then right."
+      },
+      {
+        "name": "gripper_width_m",
+        "shape": [
+          2
+        ],
+        "unit": "m",
+        "description": "Measured full jaw apertures, left then right. Increasing width opens the jaw."
+      },
+      {
+        "name": "eef_pos_m",
+        "shape": [
+          6
+        ],
+        "unit": "m",
+        "description": "Left then right TCP XYZ in world axes, positive Z up."
+      },
+      {
+        "name": "eef_quat_wxyz",
+        "shape": [
+          8
+        ],
+        "unit": "quaternion_wxyz",
+        "description": "Two TCP-to-world orientations. Scalar first. Rounded without normalization."
+      },
+      {
+        "name": "button_stroke_m",
+        "shape": [
+          2
+        ],
+        "unit": "m",
+        "description": "Simulation panel travel at observation time, yellow then red. Only present for press. Positive downward. Trigger above 0.011 m. No object pose or end flag in observations."
+      }
+    ]
+  },
+  "action_spec": {
+    "control_mode": "absolute_joint_position_and_full_aperture",
+    "coordinate_frame": "joint",
+    "fields": [
+      {
+        "name": "actions",
+        "shape": [
+          16
+        ],
+        "unit": "rad (joints), m (apertures)",
+        "description": "One 16D vector per 100 Hz step. The actions key stacks these in time. Zero-based joint columns 0..6 and 8..14 specify absolute left and right positions. Columns 7 and 15 specify full left and right jaw widths. Increasing opens.",
+        "column_groups": [
+          {
+            "name": "left_joint_target_rad",
+            "shape": [
+              7
+            ],
+            "unit": "rad",
+            "description": "Absolute position targets in Panda J1 to J7 order.",
+            "start_column": 0,
+            "stop_exclusive": 7
+          },
+          {
+            "name": "left_gripper_target_m",
+            "shape": [
+              1
+            ],
+            "unit": "m",
+            "description": "Full aperture target. Expand each jaw pair to [+width/2,-width/2]. Increasing opens.",
+            "start_column": 7,
+            "stop_exclusive": 8
+          },
+          {
+            "name": "right_joint_target_rad",
+            "shape": [
+              7
+            ],
+            "unit": "rad",
+            "description": "Absolute position targets in Panda J1 to J7 order.",
+            "start_column": 8,
+            "stop_exclusive": 15
+          },
+          {
+            "name": "right_gripper_target_m",
+            "shape": [
+              1
+            ],
+            "unit": "m",
+            "description": "Full aperture target. Expand each jaw pair to [+width/2,-width/2]. Increasing opens.",
+            "start_column": 15,
+            "stop_exclusive": 16
+          }
+        ],
+        "units_per_column": [
+          "rad",
+          "rad",
+          "rad",
+          "rad",
+          "rad",
+          "rad",
+          "rad",
+          "m",
+          "rad",
+          "rad",
+          "rad",
+          "rad",
+          "rad",
+          "rad",
+          "rad",
+          "m"
+        ]
+      }
+    ],
+    "notes": "One actions array per turn, variable duration. Each row = [L1..L7,Lwidth,R1..R7,Rwidth] as ordered above. One 10 ms command consists of five 2 ms MuJoCo steps. Use every command once. Duration is the actual array length divided by 100. No interpolation, compression, or idle-step removal.",
+    "horizon_steps_range": [
+      64,
+      168
+    ]
+  }
+}

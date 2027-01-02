@@ -1,0 +1,45 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "dual-panda-bimanual-assembly",
+  "title": "Dual Panda Bimanual Assembly and Tool Use",
+  "summary": "Thirty new MuJoCo demonstrations of switch pressing, two-pin alignment and in-air shaft insertion. Each of 384 annotated turns pairs three RGB views and measured robot state with an English visual explanation and a variable-length 100 Hz action sequence.",
+  "benchmark_id": "custom_bimanual_assembly",
+  "environment_domain": "simulation",
+  "contribution_type": "new_dataset",
+  "source_track": "offline_demo_converted",
+  "cot_source": "retrospective_synthetic",
+  "dataset_split": "split_by_episode_meta",
+  "training_eligible": true,
+  "holdout_verified": true,
+  "holdout_statement": "Per task, layouts 07 and 10 are held out for evaluation. The other eight are training layouts. No layout ID, initial object pair, scene seed, trial seed or exact control sequence is shared between splits. Task families and the scripted controller are shared. Only train is training eligible.",
+  "contributors": [
+    {
+      "name": "Zongzheng Zhang",
+      "github": "ZZongzheng0918",
+      "hf": "Zzz0918",
+      "affiliation": "Tsinghua University"
+    }
+  ],
+  "hf_dataset_id": "Zzz0918/dual-panda-bimanual-assembly",
+  "license": "CC-BY-4.0",
+  "submitted_at": "2026-12-31",
+  "dataset_meta": {
+    "data_origin": "scripted_demo",
+    "rollout_method": "bimanual_event_gated_ik",
+    "policy_or_agent": "Scripted dual-arm controller with inverse kinematics and simulator feedback",
+    "cot_pattern": "keyframe_rationale",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "offline_converted",
+    "environment": "MuJoCo 3.4.0",
+    "task_families": [
+      "press",
+      "dowels",
+      "thread"
+    ],
+    "success_filter": "success_only",
+    "language": "en",
+    "collection_period": "2026-12",
+    "cot_pattern_note": "Retrospective visual explanations were written with AI assistance from decoded images, the current and earlier observations and the recorded motion. A separate Chinese annotation is provided in metadata. All turns received a visual review. No online model dialogue or private model reasoning was recorded.",
+    "notes": "Fresh layouts and action sequences. The controller uses simulator state, contact checks and inverse kinematics. The robot model, task mechanics and control infrastructure are shared with earlier OXS work. No earlier episodes were reused. All 30 exported action sequences replayed successfully from their original states, matching positions and velocities at 100 Hz and termination. The 500 Hz simulation also passed the task-specific contact and release checks."
+  }
+}
