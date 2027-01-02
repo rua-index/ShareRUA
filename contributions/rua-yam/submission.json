@@ -9,9 +9,15 @@
   "contribution_type": "public_dataset_conversion",
   "contributors": [
     {
+      "name": "Mengzhao Jia, Yang Lin, Xixin Zhang, Zhihan Zhang and Meng Jiang",
+      "affiliation": "University of Notre Dame, UC San Diego and San Diego State University",
+      "role": "Original data"
+    },
+    {
       "name": "ShareRUA Maintainers",
       "github": "rua-index",
-      "affiliation": "StarVLA Community"
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion and validation"
     }
   ],
   "hf_dataset_id": "shareRUA/yam-agentaspolicy-rollout",
@@ -30,7 +36,7 @@
     "success_filter": "success_only",
     "source_dataset_name": "Agent-as-Policy/agent-as-policy",
     "source_revision": "bc7cd0c957528eae309e724970c758906ba54d5e",
-    "source_attribution": "Agent-as-Policy",
+    "source_attribution": "The Agent-as-Policy team released the YAM dual-arm trials and their original commands. ShareRUA Maintainers (StarVLA Community) selected 102 successful trials, aligned camera views and robot states with the recorded commands, and validated the conversion.",
     "notes": "From 117 published real-robot trials we kept the 102 marked successful. The other 15 are excluded. We paired Cartesian, home and gripper commands with the latest earlier capture for the acting arm, retaining the measured pose and the available top and wrist views. Five frames from each supplied demonstration video provide task context. We excluded final outcome images and did not generate new reasoning.",
     "outcome_tier": "success_complete",
     "task_families": [
@@ -45,5 +51,6 @@
       "twopiles"
     ],
     "policy_or_agent": "Agent-as-Policy; see meta.model"
-  }
+  },
+  "hf_revision": "525afff35d6cb1bbb4357d70939010d1b32c4f99"
 }
