@@ -1,0 +1,79 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Franka Research 3 with Robotiq 2F-85",
+  "control_frequency_hz": 15.0,
+  "execution_paradigm": "direct_action",
+  "cameras": [
+    {
+      "id": "external",
+      "role": "external_third_person",
+      "resolution": [
+        640,
+        360
+      ],
+      "notes": "Reconstructed from a time-stamped video panel. Not the original model tensor."
+    },
+    {
+      "id": "wrist",
+      "role": "eye_in_hand",
+      "resolution": [
+        640,
+        360
+      ],
+      "notes": "Reconstructed from a time-stamped video panel. Not the original model tensor."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "robot_joint_space",
+    "fields": [
+      {
+        "name": "q_rad",
+        "shape": [
+          7
+        ],
+        "unit": "rad",
+        "description": "Measured FR3 revolute joints 1-7 in robot order."
+      },
+      {
+        "name": "grip",
+        "shape": [
+          1
+        ],
+        "unit": "normalized_closure",
+        "description": "Observed closure, 0 open and 1 closed."
+      },
+      {
+        "name": "eef_pos_m",
+        "shape": [
+          3
+        ],
+        "unit": "m",
+        "description": "Nominal flange origin in the FR3 base frame, derived offline from measured joint angles. Excludes the tool offset."
+      },
+      {
+        "name": "eef_quat_xyzw",
+        "shape": [
+          4
+        ],
+        "unit": "unit_quaternion",
+        "description": "Nominal flange orientation in the FR3 base frame, xyzw, derived offline."
+      }
+    ]
+  },
+  "action_spec": {
+    "coordinate_frame": "robot_joint_space",
+    "control_mode": "normalized_joint_velocity_and_gripper_closure",
+    "horizon_steps_per_turn": 4,
+    "fields": [
+      {
+        "name": "actions",
+        "shape": [
+          8
+        ],
+        "unit": "normalized",
+        "description": "Four rows per turn. Each row gives seven normalized DROID joint-velocity demands in FR3 order then gripper closure demand (0 open, 1 closed). These are logged pre-limit commands. Small overshoots are preserved. No actuator acknowledgement is implied."
+      }
+    ]
+  },
+  "notes": "Joint state and commands are in FR3 joint order. Flange pose is derived using nominal FR3 link0 to link8 kinematics. 15 Hz applies within the four-step chunk from a 16-step prediction. Turns are sparse. Both views come from the last video panel at or before estimated inference start, with a maximum 100 ms lookback. Not suitable for replay."
+}
