@@ -1,0 +1,284 @@
+{
+  "schema_version": "sharerua.validation.v1",
+  "status": "PASS",
+  "storage_format": "parquet",
+  "validation_scope": "per_source_full",
+  "scope": "Full validation of each source against its own physical contract, aggregated by benchmark. Tasks are normalized groups within sources, not physical layouts.",
+  "validator_revision": "3e4cf00873935378cd2d2bacb2a261429cad8124",
+  "validated_at": "2026-12-22T12:42:24Z",
+  "source_validation": {
+    "gr1": {
+      "status": "PASS",
+      "episodes": 2398,
+      "supervised_turns": 31045,
+      "image_references": 31045,
+      "turns_with_think_rationale": 31045,
+      "contract_json_sha256": "38e94bacc7ad0a1d6968b1699e2a0d0bbe09c7b469ea372e5e047620f7c79fcd",
+      "validated_at": "2026-12-22T12:42:08Z"
+    },
+    "arena": {
+      "status": "PASS",
+      "episodes": 300,
+      "supervised_turns": 3701,
+      "image_references": 7402,
+      "turns_with_think_rationale": 3701,
+      "contract_json_sha256": "ea49cb84665b1cbd85c91aa84fa930afeeef53ba55cf236d77204720b1e87831",
+      "validated_at": "2026-12-22T12:42:12Z"
+    },
+    "libero": {
+      "status": "PASS",
+      "episodes": 39,
+      "supervised_turns": 1147,
+      "image_references": 2294,
+      "turns_with_think_rationale": 1147,
+      "contract_json_sha256": "065c08bac96ddea0cf0b6c896a61e70190c1e61b4e0cd28317fd3b8a2044f997",
+      "validated_at": "2026-12-22T12:42:13Z"
+    },
+    "robotwin": {
+      "status": "PASS",
+      "episodes": 250,
+      "supervised_turns": 5004,
+      "image_references": 15012,
+      "turns_with_think_rationale": 5004,
+      "contract_json_sha256": "16af66bb133e17d795650e976f572f326fef72b4a1263ddbe0447550390928c9",
+      "validated_at": "2026-12-22T12:42:24Z"
+    }
+  },
+  "stats": {
+    "episodes": 2987,
+    "messages": 84781,
+    "assistant_turns": 40897,
+    "supervised_turns": 40897,
+    "image_references": 55753,
+    "unique_images_decoded": 55753,
+    "turns_with_think_rationale": 40897,
+    "json_structured_action_turns": 40897,
+    "episodes_with_layout_id": 0,
+    "episodes_missing_layout_id": 2987,
+    "success_episodes": 2987,
+    "observation_turns_with_state": 40897,
+    "unique_physical_episodes": 2987,
+    "turn_histogram": {
+      "1": 0,
+      "2-5": 0,
+      "6-10": 930,
+      "11-20": 1702,
+      "21-50": 351,
+      "51+": 4
+    },
+    "split_counts": {
+      "train": 2987,
+      "eval": 0,
+      "unlabeled": 0
+    },
+    "outcome_tier_counts": {
+      "success_complete": 2987,
+      "goal_directed_partial": 0,
+      "unlabeled": 0
+    },
+    "unique_tasks": 268,
+    "avg_rationale_words": 299.6
+  },
+  "checks": {
+    "chat_roles_and_boundaries": true,
+    "tool_call_pairing_ok": true,
+    "all_referenced_images_decoded": true,
+    "causal_user_anti_leakage": true,
+    "no_host_path_or_prompt_leakage": true,
+    "holdout_split_check": true,
+    "layout_diversity_cap_ok": true,
+    "outcome_tier_separation_ok": true
+  },
+  "split_audit": {
+    "checked": 2987,
+    "held_out": {
+      "bridge-eval": 5147,
+      "fuse-eval": 2076,
+      "libero-eval": 391,
+      "moma-eval": 600
+    },
+    "uid_overlap": 0,
+    "source_episode_overlap": 0,
+    "action_sequence_overlap": 0
+  },
+  "errors": [],
+  "error_count": 0,
+  "warnings": [
+    "gr1: contract.json: state_spec declares non-EEF fields only; when converting trajectories, prefer including physically interpretable EEF observation state (position, orientation, gripper in a named frame) whenever available",
+    "gr1: rollouts.jsonl: 2398/2398 episode(s) lack meta.layout_id (or initial_state_id/scene_id/instance_id/seed); record layout_id so per-layout diversity (<= 10/layout) can be verified",
+    "arena: rollouts.jsonl: 300/300 episode(s) lack meta.layout_id (or initial_state_id/scene_id/instance_id/seed); record layout_id so per-layout diversity (<= 10/layout) can be verified",
+    "libero: rollouts.jsonl: 1 episode(s) exceed 50 turns and 1 episode(s) exceed 100 images; if converting high-frequency teleop (20-50Hz), consider sparse manipulation keyframes or action-chunked turns (horizon_steps_per_turn)",
+    "libero: rollouts.jsonl: 39/39 episode(s) lack meta.layout_id (or initial_state_id/scene_id/instance_id/seed); record layout_id so per-layout diversity (<= 10/layout) can be verified",
+    "robotwin: rollouts.jsonl: 3 episode(s) exceed 50 turns and 3 episode(s) exceed 150 images; if converting high-frequency teleop (20-50Hz), consider sparse manipulation keyframes or action-chunked turns (horizon_steps_per_turn)",
+    "robotwin: contract.json: state_spec declares non-EEF fields only; when converting trajectories, prefer including physically interpretable EEF observation state (position, orientation, gripper in a named frame) whenever available",
+    "robotwin: rollouts.jsonl: 250/250 episode(s) lack meta.layout_id (or initial_state_id/scene_id/instance_id/seed); record layout_id so per-layout diversity (<= 10/layout) can be verified"
+  ],
+  "warning_count": 8,
+  "parquet_shards": [
+    {
+      "path": "data/train-00000-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 34327132,
+      "sha256": "0af713de34bda07bf8fb670ff14a759c0bf7ee061b91c68278f12b72f2c40062",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00001-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 40427243,
+      "sha256": "9bb5fa78ef7409f26aea03dbf931a0859c4ead5eff2b49bba284e0c7a3603c94",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00002-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 33236013,
+      "sha256": "d374d226f44cf0a724b9d7739a67aa93b4fde7ceb4b19d21fa33b385ea41d108",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00003-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 37758790,
+      "sha256": "f927758a8be01bb534b3c49f8bb70d320e6ac3b8a9b1b20692117b8cab5f474e",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00004-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 38317422,
+      "sha256": "d97be877901415685b02a070769a6d3dae2928ebe376b7e9048d0278bb5c7ffe",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00005-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 32073128,
+      "sha256": "235b4479959cd280799ec979af8bfdf471a8d31eac7847eb2c72f9817db26299",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00006-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 32797163,
+      "sha256": "0a35e02edf93d402fa0b1ccaec678bdc2c45de572b262d6dccd453fee50742bc",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00007-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 29143877,
+      "sha256": "ae31c3e759cf1b2c17b7f8d8d32f31e4ca22d894a237df961431056e42938717",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00008-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 33908571,
+      "sha256": "e365a7d0314d9f0a84d8737cdb6f7fe468c172d8b7c340d39e745083b17d191a",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00009-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 39802983,
+      "sha256": "83ce68be1bad8f946473af46a880941eba28480f92404420d9d9fafb57c95024",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00010-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 32625475,
+      "sha256": "6e34ae9ca3836eae79daffbaf8c698fda774c4a3d7590df4b41fcdb32b029744",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00011-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 38500695,
+      "sha256": "3ce251383c1253b406bcee6af1870d4c025b97aa2fee22ab03fe919034abf36c",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00012-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 31670668,
+      "sha256": "c6462b34d136030e04124c9c2c2f65df4b012bf89ef508348066e9bc52edeb67",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00013-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 39004587,
+      "sha256": "789224706f9b69cb7e944b663554abd4147c2c5d9947854e1a795da761410ea3",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00014-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 36314227,
+      "sha256": "a48f14500a1f8e2369704528eb175db2a2a6e7eacd0384e730d5c77891a4c74a",
+      "benchmark": "gr1",
+      "config": "gr1"
+    },
+    {
+      "path": "data/train-00015-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 38571719,
+      "sha256": "dd1b280acaf2310e16014d76874156d4619ff79148d647a12c6381647a279697",
+      "benchmark": "arena",
+      "config": "franka"
+    },
+    {
+      "path": "data/train-00016-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 34588846,
+      "sha256": "38235f80159d4f26185ba6939717a5068cc9aa22424cefca3e1fc6aed035b9bc",
+      "benchmark": "arena",
+      "config": "franka"
+    },
+    {
+      "path": "data/train-00017-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 21382801,
+      "sha256": "f4f2d5d3d780f80142f377fcdd0d70b7fe40768b52b14cdda54aec6d7e559bef",
+      "benchmark": "libero",
+      "config": "franka"
+    },
+    {
+      "path": "data/train-00018-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 97255003,
+      "sha256": "e5fc7c6096398dd329fefada84510b6606fcc1eff9d503be31c2ac3243168307",
+      "benchmark": "robotwin",
+      "config": "robotwin"
+    },
+    {
+      "path": "data/train-00019-of-00020.parquet",
+      "split": "train",
+      "size_bytes": 81533813,
+      "sha256": "9078f60b10de23edc36944e97780775fbaf92d28c23d9408b792537688e30f07",
+      "benchmark": "robotwin",
+      "config": "robotwin"
+    }
+  ],
+  "hashes": {
+    "contract_json_sha256": "18c6702ddb4b73eb733ea44fd4ccb0a96d7ec4ccbcde05534630926125966fd7",
+    "submission_json_sha256": "6d7f24f0681eabb46e7c5c8833de973c2b69851b483181c1a847985f28cdabfb"
+  },
+  "hf_revision": "36612a62ff1d1efd4eadec040b3474d30a4c2ce1"
+}

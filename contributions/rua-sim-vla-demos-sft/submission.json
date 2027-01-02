@@ -1,0 +1,101 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "rua-sim-vla-demos-sft",
+  "title": "Simulated manipulation with GR1, Franka Panda and ALOHA AgileX",
+  "summary": "NVIDIA GR00T, VLA-Arena, LIBERO and RoboTwin demonstrations cover tabletop placement, appliance use, handovers and packing. Each turn pairs one to three camera views and the measured robot state with a retrospective explanation and a recorded action chunk.",
+  "benchmark_id": "custom_sim_vla_demos",
+  "source_track": "offline_demo_converted",
+  "cot_source": "retrospective_synthetic",
+  "contribution_type": "public_dataset_conversion",
+  "contributors": [
+    {
+      "name": "NVIDIA GR00T, VLA-Arena, LIBERO and RoboTwin",
+      "role": "Original data"
+    },
+    {
+      "name": "ShareRUA Maintainers",
+      "github": "rua-index",
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion, retrospective annotation and validation"
+    }
+  ],
+  "hf_dataset_id": "shareRUA/sim-vla-demos-sft",
+  "license": "other",
+  "source_dataset_url": "https://huggingface.co/datasets/shareRUA/sim-vla-demos-sft/blob/36612a62ff1d1efd4eadec040b3474d30a4c2ce1/sources.json",
+  "dataset_split": "train",
+  "training_eligible": true,
+  "holdout_verified": true,
+  "holdout_statement": "Training demonstrations only. GR1, VLA-Arena L0 and RoboTwin Clean episode indices fall inside the published train ranges. LIBERO is restricted to Goal, Spatial and Object demonstration files; LIBERO-10, LIBERO-90 and evaluation rollouts are excluded. We checked all rows against 8,214 held-out episodes (LIBERO, MOMA, Bridge and FuSe). No overlap by UID, source episode or full action sequence. This check covers the declared splits and recorded trajectories; it does not establish unseen physical layouts or simulator seeds.",
+  "dataset_meta": {
+    "data_origin": "public_dataset_conversion",
+    "rollout_method": "offline_vla_demonstrations",
+    "policy_or_agent": "Recorded demonstrations from NVIDIA, VLA-Arena, LIBERO and RoboTwin; Terra annotated the recorded actions.",
+    "cot_pattern": "other",
+    "cot_pattern_note": "GPT-6.1 Terra (xhigh) generated a retrospective explanation from the observation and recorded action chunk on every supervised turn.",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "offline_converted",
+    "environment": "simulation",
+    "language": "en",
+    "source_dataset_name": "NVIDIA GR00T GR1; VLA-Arena L0 / PKU-Alignment; LIBERO / clip-rt; RoboTwin Clean / StarVLA",
+    "source_attribution": "NVIDIA GR00T, VLA-Arena, LIBERO and RoboTwin provided the demonstrations. The LIBERO data uses the clip-rt HDF5 release regenerated with OpenVLA. StarVLA published the RoboTwin Clean repack. ShareRUA Maintainers (StarVLA Community) selected and deduplicated trajectories, defined physical contracts and task prompts, added retrospective GPT-6.1 Terra (xhigh) explanations to all 40,897 supervised turns, and validated the conversion.",
+    "source_datasets": [
+      {
+        "benchmark": "gr1",
+        "config": "gr1",
+        "name": "NVIDIA GR00T GR1",
+        "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim",
+        "license": "CC BY 4.0",
+        "episodes": 2398,
+        "turns": 31045,
+        "images": 31045,
+        "provenance": "NVIDIA published the GR1 demonstrations in PhysicalAI Robotics GR00T X-Embodiment Sim. We required both a positive final reward and a terminal done flag. These are source signals, not independent replay results."
+      },
+      {
+        "benchmark": "arena",
+        "config": "franka",
+        "name": "VLA-Arena L0 / PKU-Alignment",
+        "url": "https://huggingface.co/datasets/VLA-Arena/VLA_Arena_L0_L_lerobot_openpi",
+        "license": "Apache-2.0",
+        "episodes": 300,
+        "turns": 3701,
+        "images": 7402,
+        "provenance": "VLA-Arena released this L0 LeRobot set. We selected tabletop and drawer demonstrations with visual endpoint checks."
+      },
+      {
+        "benchmark": "libero",
+        "config": "franka",
+        "name": "LIBERO / clip-rt",
+        "url": "https://huggingface.co/datasets/clip-rt/modified_libero_hdf5",
+        "license": "MIT",
+        "original": "https://libero-project.github.io/main.html",
+        "regeneration": "https://github.com/openvla/openvla/blob/main/experiments/robot/libero/regenerate_libero_dataset.py",
+        "episodes": 39,
+        "turns": 1147,
+        "images": 2294,
+        "provenance": "The LIBERO team created the benchmark. clip-rt published this HDF5 variant regenerated with OpenVLA. We selected Goal, Spatial and Object trajectories and removed exact action matches with DeepThinkVLA."
+      },
+      {
+        "benchmark": "robotwin",
+        "config": "robotwin",
+        "name": "RoboTwin Clean / StarVLA",
+        "url": "https://huggingface.co/datasets/StarVLA/RoboTwin-Clean",
+        "license": "Mirror: unspecified",
+        "original": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0",
+        "episodes": 250,
+        "turns": 5004,
+        "images": 15012,
+        "provenance": "The RoboTwin team created the demonstrations. We used the Clean repack published by StarVLA and checked end states visually. The original RoboTwin 2.0 card lists MIT; the Clean repack has no separate license declaration."
+      }
+    ],
+    "task_families": [
+      "pick_and_place",
+      "drawer_manipulation",
+      "handover",
+      "packing"
+    ],
+    "notes": "ShareRUA Maintainers selected successful demonstrations, removed duplicate motions and added source-specific prompts and per-turn explanations. Select the physical contract using the episode benchmark. Access is restricted to the private collection. Retain the terms of each source.",
+    "outcome_tier": "success_complete",
+    "success_filter": "success_only"
+  },
+  "hf_revision": "36612a62ff1d1efd4eadec040b3474d30a4c2ce1"
+}

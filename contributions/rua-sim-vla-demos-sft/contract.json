@@ -1,0 +1,234 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Fourier GR1 / Franka Panda / ALOHA AgileX",
+  "execution_paradigm": "direct_action",
+  "dispatch_key": "benchmark",
+  "notes": "Select exactly one entry in variants using the row benchmark. Top-level cameras list all supported streams. Each variant defines the ordered subset, state and action dimensions, units, timing and gripper convention. No padding or cross-robot coordinate transform is applied.",
+  "cameras": [
+    {
+      "id": "observation.images.ego_view",
+      "role": "ego_view",
+      "notes": "Only for benchmark gr1."
+    },
+    {
+      "id": "image",
+      "role": "image",
+      "notes": "Only for benchmark arena."
+    },
+    {
+      "id": "wrist_image",
+      "role": "wrist_image",
+      "notes": "Only for benchmark arena."
+    },
+    {
+      "id": "agentview_rgb",
+      "role": "agentview_rgb",
+      "notes": "Only for benchmark libero."
+    },
+    {
+      "id": "eye_in_hand_rgb",
+      "role": "eye_in_hand_rgb",
+      "notes": "Only for benchmark libero."
+    },
+    {
+      "id": "observation.images.cam_high",
+      "role": "cam_high",
+      "notes": "Only for benchmark robotwin."
+    },
+    {
+      "id": "observation.images.cam_left_wrist",
+      "role": "cam_left_wrist",
+      "notes": "Only for benchmark robotwin."
+    },
+    {
+      "id": "observation.images.cam_right_wrist",
+      "role": "cam_right_wrist",
+      "notes": "Only for benchmark robotwin."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "See variants[benchmark].state_spec",
+    "fields": []
+  },
+  "action_spec": {
+    "control_mode": "per_benchmark",
+    "coordinate_frame": "See variants[benchmark].action_spec",
+    "fields": []
+  },
+  "variants": {
+    "gr1": {
+      "schema_version": "sharerua.contract.v1",
+      "embodiment": "Fourier GR1",
+      "cameras": [
+        {
+          "id": "observation.images.ego_view",
+          "role": "ego_view"
+        }
+      ],
+      "state_spec": {
+        "coordinate_frame": "whole-body joints",
+        "fields": [
+          {
+            "name": "state",
+            "unit": "rad",
+            "description": "Read the measured joint positions in radians in this order (entries counted from one): left arm 1-7, left hand 8-13, left leg 14-19, neck 20-22, right arm 23-29, right hand 30-35, right leg 36-41 and waist 42-44.",
+            "shape": [
+              44
+            ]
+          }
+        ]
+      },
+      "action_spec": {
+        "coordinate_frame": "whole-body joints",
+        "control_mode": "joint_position",
+        "fields": [
+          {
+            "name": "actions",
+            "shape": [
+              44
+            ],
+            "unit": "rad",
+            "description": "Give a complete vector of absolute joint targets in radians in the same order. Each hand has six separate finger controls; do not replace them with a single opening value. Preserve the targets for parts that should stay still."
+          }
+        ],
+        "horizon_steps_per_turn": 20
+      },
+      "timing": "One observation before each chunk of up to 20 recorded steps at 20 Hz. The last chunk may be shorter.",
+      "control_frequency_hz": 20
+    },
+    "arena": {
+      "schema_version": "sharerua.contract.v1",
+      "embodiment": "Panda",
+      "cameras": [
+        {
+          "id": "image",
+          "role": "image"
+        },
+        {
+          "id": "wrist_image",
+          "role": "wrist_image"
+        }
+      ],
+      "state_spec": {
+        "coordinate_frame": "simulation world and finger joints",
+        "fields": [
+          {
+            "name": "state",
+            "unit": "m, rad, m",
+            "description": "Read the first three values as the end-effector position x, y, z in world coordinates (meters). The next three form one rotation vector: its direction is the axis and its length is the angle in radians. The last two are signed finger positions in meters. Their difference is the gap; values near 0.04 and -0.04 mean open.",
+            "shape": [
+              8
+            ]
+          }
+        ]
+      },
+      "action_spec": {
+        "control_mode": "delta_eef",
+        "coordinate_frame": "simulation world",
+        "horizon_steps_per_turn": 10,
+        "fields": [
+          {
+            "name": "actions",
+            "unit": "normalized pose controls, signed gripper",
+            "shape": [
+              7
+            ],
+            "description": "Each row is [dx, dy, dz, rx, ry, rz, gripper]. The first three numbers control translation along the world axes; the next three control a single axis-angle rotation. These six inputs are normalized controller commands in [-1, 1]. The controller scales them. Do not add the numbers directly to the measured pose or interpret them as centimeters. The last value is -1 to open or +1 to close. Repeat the closing command to maintain a grasp."
+          }
+        ]
+      },
+      "timing": "One observation before each chunk of up to 10 recorded steps at 10 Hz. The last chunk may be shorter."
+    },
+    "libero": {
+      "schema_version": "sharerua.contract.v1",
+      "embodiment": "Franka Panda",
+      "cameras": [
+        {
+          "id": "agentview_rgb",
+          "role": "agentview_rgb"
+        },
+        {
+          "id": "eye_in_hand_rgb",
+          "role": "eye_in_hand_rgb"
+        }
+      ],
+      "state_spec": {
+        "coordinate_frame": "simulation world and finger joints",
+        "fields": [
+          {
+            "name": "state",
+            "unit": "m, rad, m",
+            "description": "Read the first three values as the end-effector position x, y, z in world coordinates (meters). The next three form one rotation vector: its direction is the axis and its length is the angle in radians. The last two are signed finger positions in meters. Their difference is the gap; values near 0.04 and -0.04 mean open.",
+            "shape": [
+              8
+            ]
+          }
+        ]
+      },
+      "action_spec": {
+        "control_mode": "delta_eef",
+        "coordinate_frame": "simulation world",
+        "horizon_steps_per_turn": 5,
+        "fields": [
+          {
+            "name": "actions",
+            "unit": "normalized OSC_POSE, signed gripper",
+            "shape": [
+              7
+            ],
+            "description": "Each row is [dx, dy, dz, rx, ry, rz, gripper]. The first three numbers control translation along the world axes; the next three control a single axis-angle rotation. These six inputs are normalized controller commands in [-1, 1]. The controller scales them. Do not add the numbers directly to the measured pose or interpret them as centimeters. The last value is -1 to open or +1 to close. Repeat the closing command to maintain a grasp."
+          }
+        ]
+      },
+      "timing": "One observation before each chunk of up to 5 recorded steps. The last chunk may be shorter."
+    },
+    "robotwin": {
+      "schema_version": "sharerua.contract.v1",
+      "embodiment": "ALOHA AgileX",
+      "cameras": [
+        {
+          "id": "observation.images.cam_high",
+          "role": "cam_high"
+        },
+        {
+          "id": "observation.images.cam_left_wrist",
+          "role": "cam_left_wrist"
+        },
+        {
+          "id": "observation.images.cam_right_wrist",
+          "role": "cam_right_wrist"
+        }
+      ],
+      "state_spec": {
+        "coordinate_frame": "left and right arm joints",
+        "fields": [
+          {
+            "name": "state",
+            "unit": "rad, opening fraction",
+            "description": "Read two seven-value blocks, left arm first, then right. Each block contains waist, shoulder, elbow, forearm roll, wrist angle and wrist rotation in radians, then the gripper opening from 0 (closed) to 1 (open).",
+            "shape": [
+              14
+            ]
+          }
+        ]
+      },
+      "action_spec": {
+        "coordinate_frame": "left and right arm joints",
+        "control_mode": "joint_position",
+        "fields": [
+          {
+            "name": "actions",
+            "shape": [
+              14
+            ],
+            "unit": "rad, opening fraction",
+            "description": "Give both arms in the same order as the state. Each block specifies six absolute joint targets in radians and an absolute gripper opening. The grippers are entries 7 and 14, counting from one. A zero joint target requests that angle, not a hold."
+          }
+        ],
+        "horizon_steps_per_turn": 15
+      },
+      "timing": "One observation before each chunk of up to 15 recorded steps at 15 Hz. The last chunk may be shorter.",
+      "control_frequency_hz": 15
+    }
+  }
+}
