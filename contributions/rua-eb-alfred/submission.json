@@ -9,9 +9,14 @@
   "contribution_type": "public_dataset_conversion",
   "contributors": [
     {
+      "name": "Rui Yang et al. (EmbodiedBench)",
+      "role": "Original data"
+    },
+    {
       "name": "ShareRUA Maintainers",
       "github": "rua-index",
-      "affiliation": "StarVLA Community"
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion and validation"
     }
   ],
   "hf_dataset_id": "shareRUA/embodiedbench-alfred-rollout",
@@ -30,7 +35,7 @@
     "success_filter": "success_only",
     "source_dataset_name": "EmbodiedBench/EB-Alfred_trajectory_dataset",
     "source_revision": "720b5f5683b9ecbb9418f8c5998d686cde3a1397",
-    "source_attribution": "EmbodiedBench",
+    "source_attribution": "The EmbodiedBench team released these multi-step agent trajectories, including their original plans and actions. ShareRUA Maintainers (StarVLA Community) selected successful episodes, aligned observations with actions and feedback, and validated the resulting conversations.",
     "notes": "We selected 1,567 successful ALFRED evaluation episodes with nonempty plans from the multi-step release. Each turn uses the source image from before the action. Execution feedback from the previous plan goes in the next observation, never in the target. We retained the source descriptions, reflections and language plans. The exported actions are the original action IDs in execution order. The upstream dataset does not specify a redistribution license. Access is limited to the team.",
     "task_families": [
       "base",
@@ -41,5 +46,6 @@
       "visual_appearance"
     ],
     "policy_or_agent": "EmbodiedBench source models; see meta.model"
-  }
+  },
+  "hf_revision": "f6add97f27e62b507ed24f8f8d0e07cb5a9c75f9"
 }
