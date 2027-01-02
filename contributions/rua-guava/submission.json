@@ -9,9 +9,14 @@
   "contribution_type": "public_dataset_conversion",
   "contributors": [
     {
+      "name": "Haowen Liu et al. (Guava / AIcell)",
+      "role": "Original data"
+    },
+    {
       "name": "ShareRUA Maintainers",
       "github": "rua-index",
-      "affiliation": "StarVLA Community"
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion and validation"
     }
   ],
   "hf_dataset_id": "shareRUA/guava-4b-tabletop-sft",
@@ -30,7 +35,7 @@
     "success_filter": "success_only",
     "source_dataset_name": "AIcell/Guava-4B-SFT-data",
     "source_revision": "c8ad063ce81b822885117363ae819a82d12b5fa8",
-    "source_attribution": "AIcell",
+    "source_attribution": "Haowen Liu et al. created the Guava demonstrations published by AIcell, including the original tool calls and reasoning. ShareRUA Maintainers (StarVLA Community) selected 2,268 successful episodes, aligned images and tool calls, preserved the original supervision masks, and validated the conversion.",
     "notes": "We converted all 2,268 successful tabletop episodes in `data/version-13b/training.jsonl`, including the main and branch trials. Each image replaces its original marker in message order. We kept the original tool calls, reasoning, completion text and loss masks. The 530 feedback turns without an image remain text-only. The upstream dataset does not specify a redistribution license. Access is limited to the team.",
     "task_families": [
       "Arrange the apple and the juice bottle in increasing size from left to right.",
@@ -60,5 +65,6 @@
       "arrange the apple and the juice bottle in increasing size from left to right"
     ],
     "policy_or_agent": "Guava v13b"
-  }
+  },
+  "hf_revision": "01e4cf960f30a310fe8e223c1fcfc65b4be09bf9"
 }
