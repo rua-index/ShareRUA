@@ -9,9 +9,14 @@
   "contribution_type": "public_dataset_conversion",
   "contributors": [
     {
+      "name": "Rui Yang et al. (EmbodiedBench)",
+      "role": "Original data"
+    },
+    {
       "name": "ShareRUA Maintainers",
       "github": "rua-index",
-      "affiliation": "StarVLA Community"
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion and validation"
     }
   ],
   "hf_dataset_id": "shareRUA/embodiedbench-man-rollout",
@@ -30,7 +35,7 @@
     "success_filter": "success_only",
     "source_dataset_name": "EmbodiedBench/EB-Man_trajectory_dataset",
     "source_revision": "0d0ecef2891dc06dc4422734cd98e40057438ac7",
-    "source_attribution": "EmbodiedBench",
+    "source_attribution": "The EmbodiedBench team released these multi-step agent trajectories, including their original plans and actions. ShareRUA Maintainers (StarVLA Community) selected successful episodes, aligned observations with actions and feedback, and validated the resulting conversations.",
     "notes": "We selected 365 successful Manipulation evaluation episodes with nonempty plans from the multi-step release. Each turn uses the source image from before the action. Execution feedback from the previous plan goes in the next observation, never in the target. We retained the source descriptions, reflections and language plans. We preserved each seven-element discrete gripper command, including its rotation bins and open/close state. The upstream dataset does not specify a redistribution license. Access is limited to the team.",
     "task_families": [
       "base",
@@ -40,5 +45,6 @@
       "visual"
     ],
     "policy_or_agent": "EmbodiedBench source models; see meta.model"
-  }
+  },
+  "hf_revision": "bdd207a84824b99abbb8dd6181731d207c47eb1a"
 }
