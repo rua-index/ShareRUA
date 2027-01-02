@@ -9,9 +9,14 @@
   "contribution_type": "public_dataset_conversion",
   "contributors": [
     {
+      "name": "Cheng Yin et al. (DeepThinkVLA) and LIBERO",
+      "role": "Original data"
+    },
+    {
       "name": "ShareRUA Maintainers",
       "github": "rua-index",
-      "affiliation": "StarVLA Community"
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion and validation"
     }
   ],
   "hf_dataset_id": "shareRUA/libero-originaldemos-cotfilling",
@@ -27,7 +32,7 @@
     "cot_pattern": "keyframe_rationale",
     "success_filter": "unfiltered",
     "source_dataset_name": "yinchenghust/libero_cot",
-    "source_attribution": "Cheng Yin et al., DeepThinkVLA; LIBERO contributors.",
+    "source_attribution": "The LIBERO team supplied the demonstrations. Cheng Yin et al. released the DeepThinkVLA rationales with the trajectories. ShareRUA Maintainers (StarVLA Community) decoded the original rationales, preserved the seven controller inputs and their scale, and validated the conversion.",
     "policy_or_agent": "LIBERO demonstrations with DeepThinkVLA annotations",
     "task_families": [
       "LIBERO-Goal",
@@ -38,5 +43,6 @@
     "environment": "libero",
     "language": "en",
     "notes": "Decoded the tokenized DeepThinkVLA rationales from the Parquet records and named the original seven LIBERO controller inputs without rescaling them. [Previous layout and original files](https://huggingface.co/datasets/shareRUA/libero-originaldemos-cotfilling/tree/7228a0dfa08f875d6669f599f8f5d6e822b2f29c). [Original JSONL and camera frames](https://huggingface.co/datasets/shareRUA/libero-originaldemos-cotfilling/tree/d801f62d0b01e4877197b13a525e5b22135d7946)."
-  }
+  },
+  "hf_revision": "c96a8ad6f720d1729f894d67d9ad2cb4d5e5062a"
 }
