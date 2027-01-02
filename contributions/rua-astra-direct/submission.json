@@ -9,9 +9,14 @@
   "contribution_type": "public_dataset_conversion",
   "contributors": [
     {
+      "name": "Jiayi Su et al. (Astra RoboDojo)",
+      "role": "Original data"
+    },
+    {
       "name": "ShareRUA Maintainers",
       "github": "rua-index",
-      "affiliation": "StarVLA Community"
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion, retrospective annotation and validation"
     }
   ],
   "hf_dataset_id": "shareRUA/robodojo-gpt6astra-directrollout-cotfilling",
@@ -27,7 +32,7 @@
     "cot_pattern": "stepwise_visual_cot",
     "success_filter": "success_only",
     "source_dataset_name": "YuMoool/astra-robodojo-rollouts",
-    "source_attribution": "Jiayi Su, Yixin Zheng, Mi Yan, Li Yi, Zhizheng Zhang and He Wang; YuMoool.",
+    "source_attribution": "Jiayi Su, Yixin Zheng, Mi Yan, Li Yi, Zhizheng Zhang and He Wang authored the Astra RoboDojo evaluation records published by YuMoool. ShareRUA Maintainers (StarVLA Community) selected 13 successful runs, preserved the recorded absolute targets, added retrospective GPT-6.1 Terra explanations, and validated the conversion.",
     "policy_or_agent": "GPT-6 Astra Direct",
     "task_families": [
       "RoboDojo direct EEF"
@@ -35,5 +40,6 @@
     "environment": "robodojo",
     "language": "en",
     "notes": "Selected 13 successful episodes from 50 GPT-6 Astra Direct runs. Paired the original absolute link6 targets with GPT-6.1 Terra explanations written after collection. [Previous layout and original files](https://huggingface.co/datasets/shareRUA/robodojo-gpt6astra-directrollout-cotfilling/tree/149a5ae2d348e01116b04eecbdf959fbe790e1f4). [Original JSONL and camera frames](https://huggingface.co/datasets/shareRUA/robodojo-gpt6astra-directrollout-cotfilling/tree/6ecb99e54980763711868ffb16f2dddcbfb26503)."
-  }
+  },
+  "hf_revision": "a5dbb2b6d2801e8c2ce926d779adb12896b1f30c"
 }
