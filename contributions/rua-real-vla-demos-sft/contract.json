@@ -1,0 +1,198 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "Toyota HSR / Franka / Galaxea R1 Lite",
+  "execution_paradigm": "direct_action",
+  "dispatch_key": "benchmark",
+  "notes": "Select exactly one entry in variants using the row benchmark. Top-level cameras list all supported streams. Each variant defines the ordered subset, state and action dimensions, units, timing and gripper convention. No padding or cross-robot coordinate transform is applied.",
+  "cameras": [
+    {
+      "id": "observation.image.head",
+      "role": "observation.image.head",
+      "notes": "Only for benchmark moma."
+    },
+    {
+      "id": "observation.image.hand",
+      "role": "observation.image.hand",
+      "notes": "Only for benchmark moma."
+    },
+    {
+      "id": "observation.images.wrist",
+      "role": "wrist",
+      "notes": "Only for benchmark droid."
+    },
+    {
+      "id": "observation.images.exterior_1",
+      "role": "exterior_1",
+      "notes": "Only for benchmark droid."
+    },
+    {
+      "id": "observation.images.exterior_2",
+      "role": "exterior_2",
+      "notes": "Only for benchmark droid."
+    },
+    {
+      "id": "image_camera_head",
+      "role": "image_camera_head",
+      "notes": "Only for benchmark galaxea."
+    },
+    {
+      "id": "image_camera_wrist_left",
+      "role": "image_camera_wrist_left",
+      "notes": "Only for benchmark galaxea."
+    },
+    {
+      "id": "image_camera_wrist_right",
+      "role": "image_camera_wrist_right",
+      "notes": "Only for benchmark galaxea."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "See variants[benchmark].state_spec",
+    "fields": []
+  },
+  "action_spec": {
+    "control_mode": "per_benchmark",
+    "coordinate_frame": "See variants[benchmark].action_spec",
+    "fields": []
+  },
+  "variants": {
+    "moma": {
+      "schema_version": "sharerua.contract.v1",
+      "embodiment": "Toyota HSR",
+      "cameras": [
+        {
+          "id": "observation.image.head",
+          "role": "observation.image.head"
+        },
+        {
+          "id": "observation.image.hand",
+          "role": "observation.image.hand"
+        }
+      ],
+      "state_spec": {
+        "coordinate_frame": "robot joints",
+        "fields": [
+          {
+            "name": "state",
+            "unit": "m, rad",
+            "description": "Read arm lift (meters), then arm flex, arm roll, wrist flex, wrist roll, hand motor, head pan and head tilt (radians). The hand motor is a joint angle, not a finger gap. The base pose is not in this vector.",
+            "shape": [
+              8
+            ]
+          }
+        ]
+      },
+      "action_spec": {
+        "control_mode": "mobile_joint",
+        "coordinate_frame": "robot joints and mobile base",
+        "horizon_steps_per_turn": 30,
+        "fields": [
+          {
+            "name": "actions",
+            "unit": "m, rad",
+            "shape": [
+              11
+            ],
+            "description": "Each row uses the first eight joint names in state order, then base x, y and yaw. Arm lift and base x and y are relative translations in meters. Arm flex and roll, wrist flex and roll, head pan and tilt, and base yaw are relative rotations in radians. Only the sixth entry, the hand motor, is an absolute target in radians. Zero there requests a motor angle of zero."
+          }
+        ]
+      },
+      "timing": "One observation before each chunk of up to 30 recorded steps at 30 Hz. The last chunk may be shorter."
+    },
+    "droid": {
+      "schema_version": "sharerua.contract.v1",
+      "embodiment": "Franka",
+      "cameras": [
+        {
+          "id": "observation.images.wrist",
+          "role": "wrist"
+        },
+        {
+          "id": "observation.images.exterior_1",
+          "role": "exterior_1"
+        },
+        {
+          "id": "observation.images.exterior_2",
+          "role": "exterior_2"
+        }
+      ],
+      "state_spec": {
+        "coordinate_frame": "robot joints",
+        "fields": [
+          {
+            "name": "state",
+            "unit": "rad, closure fraction",
+            "description": "The first seven values are measured arm joint angles in radians, in joint order. The eighth is measured gripper closure: 0 is open and 1 is closed. The state does not give the Cartesian tool position.",
+            "shape": [
+              8
+            ]
+          }
+        ]
+      },
+      "action_spec": {
+        "coordinate_frame": "robot base",
+        "control_mode": "absolute_eef",
+        "fields": [
+          {
+            "name": "actions",
+            "shape": [
+              7
+            ],
+            "unit": "m, rad, closure fraction",
+            "description": "Each row is an absolute end-effector target [x, y, z, roll, pitch, yaw, gripper]. Position is in meters in the robot base frame. Orientation uses XYZ Euler angles in radians. The last value is target closure from 0 (open) to 1 (closed). For example, z = 0.35 specifies a height of 35 cm in this frame, not a 35 cm rise."
+          }
+        ],
+        "horizon_steps_per_turn": 15
+      },
+      "timing": "One observation before each chunk of up to 15 recorded steps at 15 Hz. The last chunk may be shorter.",
+      "control_frequency_hz": 15
+    },
+    "galaxea": {
+      "schema_version": "sharerua.contract.v1",
+      "embodiment": "Galaxea R1 Lite",
+      "cameras": [
+        {
+          "id": "image_camera_head",
+          "role": "image_camera_head"
+        },
+        {
+          "id": "image_camera_wrist_left",
+          "role": "image_camera_wrist_left"
+        },
+        {
+          "id": "image_camera_wrist_right",
+          "role": "image_camera_wrist_right"
+        }
+      ],
+      "state_spec": {
+        "coordinate_frame": "arm and torso joints, native base feedback",
+        "fields": [
+          {
+            "name": "state",
+            "unit": "rad, opening scale 0-100, native base velocity",
+            "description": "Read six left arm angles in radians and the left gripper opening, then the same seven values for the right arm. Next come four torso joint positions in radians and three native base velocity readings. Gripper readings are nominally 0 closed to 100 open.",
+            "shape": [
+              21
+            ]
+          }
+        ]
+      },
+      "action_spec": {
+        "control_mode": "mobile_joint",
+        "coordinate_frame": "arm joints, native torso and base controls",
+        "horizon_steps_per_turn": 15,
+        "fields": [
+          {
+            "name": "actions",
+            "unit": "rad, opening scale 0-100, native torso and base commands",
+            "shape": [
+              26
+            ],
+            "description": "Start with six absolute left arm joint targets in radians and a gripper target, then the right arm in the same order. Command 0 to close and 100 to open. Follow with six torso commands and six base commands in their recorded order and scale. These last twelve controls are not the seven torso and base measurements or Cartesian hand offsets."
+          }
+        ]
+      },
+      "timing": "One observation before each chunk of up to 15 recorded steps. The last chunk may be shorter."
+    }
+  }
+}

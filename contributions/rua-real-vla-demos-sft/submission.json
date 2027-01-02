@@ -1,0 +1,89 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "rua-real-vla-demos-sft",
+  "title": "Real-world manipulation with Toyota HSR, Franka and Galaxea R1 Lite",
+  "summary": "AIROA MOMA, DROID and Galaxea Open-World demonstrations cover household service, tabletop manipulation and dual-arm tasks. Each turn pairs two or three camera views and the measured state with a retrospective explanation and a recorded action chunk.",
+  "benchmark_id": "custom_real_vla_demos",
+  "source_track": "offline_demo_converted",
+  "cot_source": "retrospective_synthetic",
+  "contribution_type": "public_dataset_conversion",
+  "contributors": [
+    {
+      "name": "AIROA, DROID and OpenGalaxea",
+      "role": "Original data"
+    },
+    {
+      "name": "ShareRUA Maintainers",
+      "github": "rua-index",
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion, retrospective annotation and validation"
+    }
+  ],
+  "hf_dataset_id": "shareRUA/real-vla-demos-sft",
+  "license": "other",
+  "source_dataset_url": "https://huggingface.co/datasets/shareRUA/real-vla-demos-sft/blob/dc824063d81a9e44fea802a6078715274b37686a/sources.json",
+  "dataset_split": "train",
+  "training_eligible": true,
+  "holdout_verified": true,
+  "holdout_statement": "Training demonstrations only. MOMA and DROID episode indices fall inside their published train ranges. Galaxea uses the R1 Lite training TFRecords. The MOMA holdout and benchmark evaluation runs are excluded. We checked all rows against 8,214 held-out episodes (LIBERO, MOMA, Bridge and FuSe). No overlap by UID, source episode or full action sequence. This check covers the declared splits and recorded trajectories; it does not establish unseen physical layouts or simulator seeds.",
+  "dataset_meta": {
+    "data_origin": "public_dataset_conversion",
+    "rollout_method": "offline_vla_demonstrations",
+    "policy_or_agent": "Recorded Toyota HSR, Franka and Galaxea R1 Lite demonstrations; Terra annotated the recorded actions.",
+    "cot_pattern": "other",
+    "cot_pattern_note": "GPT-6.1 Terra (xhigh) generated a retrospective explanation from the observation and recorded action chunk on every supervised turn.",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "offline_converted",
+    "environment": "real",
+    "language": "en",
+    "source_dataset_name": "AIROA MOMA; DROID / Khazatsky et al.; Galaxea Open-World / OpenGalaxea",
+    "source_attribution": "AIROA, DROID (Khazatsky et al.) and OpenGalaxea provided the demonstrations. InternRobotics RoboInter-Data was used only to cross-check DROID outcomes. ShareRUA Maintainers (StarVLA Community) selected and deduplicated trajectories, defined physical contracts and task prompts, added retrospective GPT-6.1 Terra (xhigh) explanations to all 159,103 supervised turns, and validated the conversion.",
+    "source_datasets": [
+      {
+        "benchmark": "moma",
+        "config": "moma",
+        "name": "AIROA MOMA",
+        "url": "https://huggingface.co/datasets/airoa-org/airoa-moma",
+        "license": "CC BY-NC-SA 4.0",
+        "episodes": 2267,
+        "turns": 36381,
+        "images": 72762,
+        "provenance": "AIROA released these Toyota HSR household teleoperation demonstrations."
+      },
+      {
+        "benchmark": "droid",
+        "config": "droid",
+        "name": "DROID / Khazatsky et al.",
+        "url": "https://droid-dataset.github.io/",
+        "license": "CC BY 4.0",
+        "paper": "https://www.roboticsproceedings.org/rss20/p120.pdf",
+        "outcome_cross_check": "https://huggingface.co/datasets/InternRobotics/RoboInter-Data",
+        "episodes": 7027,
+        "turns": 117333,
+        "images": 351999,
+        "provenance": "The DROID consortium collected these Franka demonstrations. We converted a LeRobot v2.1 copy. For outcome checks, 116 episodes matched DROID TFDS success records and 6,911 matched RoboInter success records by the full joint and gripper sequences. RoboInter contributed no training images, actions or rationales."
+      },
+      {
+        "benchmark": "galaxea",
+        "config": "galaxea",
+        "name": "Galaxea Open-World / OpenGalaxea",
+        "url": "https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset",
+        "license": "CC BY-NC-SA 4.0",
+        "episodes": 200,
+        "turns": 5389,
+        "images": 16167,
+        "provenance": "OpenGalaxea released these R1 Lite dual-arm demonstrations. We reviewed final scenes and used the English subtask in the prompt, retaining the original multilingual task metadata."
+      }
+    ],
+    "task_families": [
+      "household_service",
+      "tabletop_manipulation",
+      "folding",
+      "mobile_manipulation"
+    ],
+    "notes": "ShareRUA Maintainers selected successful demonstrations, removed duplicate motions and added source-specific prompts and per-turn explanations. Select the physical contract using the episode benchmark. Access is restricted to the private collection. Retain the terms of each source.",
+    "outcome_tier": "success_complete",
+    "success_filter": "success_only"
+  },
+  "hf_revision": "dc824063d81a9e44fea802a6078715274b37686a"
+}
