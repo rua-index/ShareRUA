@@ -1,0 +1,50 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "fr3-pi05-tabletop-keyframes",
+  "title": "Franka Research 3 tabletop manipulation with π0.5",
+  "summary": "53 successful physical robot evaluations across 8 tabletop tasks and 41 task-specific layouts. Each of 796 selected decisions pairs external and wrist images with joint and gripper state, four recorded action commands and a retrospective English explanation.",
+  "benchmark_id": "real_franka",
+  "environment_domain": "real_world",
+  "source_track": "offline_demo_converted",
+  "cot_source": "retrospective_synthetic",
+  "contribution_type": "new_dataset",
+  "contributors": [
+    {
+      "name": "Litian Gong",
+      "github": "Gonglitian",
+      "hf": "Litian2002",
+      "affiliation": "University of California, Riverside"
+    }
+  ],
+  "hf_dataset_id": "Litian2002/fr3-pi05-tabletop-keyframes",
+  "license": "CC-BY-4.0",
+  "submitted_at": "2027-01-02",
+  "dataset_split": "eval",
+  "training_eligible": false,
+  "holdout_verified": true,
+  "holdout_statement": "All 53 trials are reserved for evaluation. The evaluation records place 24 trials across 19 layouts outside the demonstration placement range. The tasks are known and remaining placements overlap the demonstration range. No training split is provided.",
+  "dataset_meta": {
+    "data_origin": "evaluation_rollout",
+    "rollout_method": "pi05_closed_loop_4step",
+    "cot_pattern": "keyframe_rationale",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "offline_converted",
+    "environment": "Physical Franka Research 3 tabletop with a Robotiq 2F-85 gripper",
+    "policy_or_agent": "Fine-tuned π0.5",
+    "success_filter": "success_only",
+    "outcome_tier": "success_complete",
+    "task_families": [
+      "block_alignment",
+      "block_extraction",
+      "block_stacking",
+      "button_press",
+      "cup_nesting",
+      "lid_closing",
+      "perpendicular_blocks",
+      "shape_insertion"
+    ],
+    "language": "en",
+    "cot_pattern_note": "GPT-6 Sol supplied English annotations after collection from each goal, current image pair, joint and gripper state and recorded action chunk. The policy directly predicted actions without emitting text.",
+    "notes": "First release of original closed-loop evaluation recordings as sparse keyframes. Operator-graded outcomes. Frames are video proxies for observations. Decisions are noncontiguous. Only the four-step command prefix is included."
+  }
+}
