@@ -1,0 +1,77 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "AgiBot G1 mobile dual-arm robot in RobotAgentBench simulation, 22-D native action interface at 20 Hz",
+  "execution_paradigm": "code_as_policy",
+  "control_frequency_hz": 20,
+  "scope": "Native public tool decisions and single robo.* primitive execution projected into paired tool-call messages. Not a replay of underlying control or full model wire context.",
+  "cameras": [
+    {
+      "id": "head",
+      "role": "head_rgb",
+      "resolution": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "left",
+      "role": "eye_in_hand",
+      "resolution": [
+        848,
+        480
+      ]
+    },
+    {
+      "id": "right",
+      "role": "eye_in_hand",
+      "resolution": [
+        848,
+        480
+      ]
+    },
+    {
+      "id": "navigation",
+      "role": "navigation_map",
+      "resolution": [
+        660,
+        765
+      ],
+      "notes": "Optional public revealed map, absent in the stationary recovery episode ep072; no placeholder inserted."
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "map/world for base and public tool geometry; native named robot joints",
+    "fields": [
+      {
+        "name": "joints",
+        "unit": "rad_except_body_lift_m",
+        "description": "Native 34 named joint readings; body lift idx01 in metres, other revolute joints in radians, no rescaling."
+      },
+      {
+        "name": "base_state",
+        "unit": "m_rad_xyzw",
+        "description": "World pose and velocities; orientation_world_xyzw quaternion."
+      }
+    ],
+    "notes": "Exact published decision-time request text, including current public state and prior feedback; per-camera unmodified PNG bytes. No terminal verdict is supplied to the policy."
+  },
+  "action_spec": {
+    "coordinate_frame": "map/base/eef as explicitly named in source command; see released general.md",
+    "control_mode": "agent_tool_calls",
+    "fields": [
+      {
+        "name": "code",
+        "unit": "python_primitive_text",
+        "description": "Exact recorded robo.* single primitive code (never executed by the converter). move_to is absolute TCP metres in named frame, move_delta is relative, XYZW orientation, gripper continuous 0 closed and pi/4 open; base velocity m/s and yaw rad/s. Public perception tool arguments stay in original units, pixel row/column."
+      }
+    ],
+    "notes": "20 Hz is source execution frequency, not decision frequency. No conversion of low-level actions or geometry is claimed."
+  },
+  "runtime_spec": {
+    "sandbox_type": "recorded_public_api_projection",
+    "action_granularity": "skill_macro",
+    "active_vision_tools": true,
+    "helper_api_doc": "https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/88db72880a9cd36203ae972e388152e51e101b08/robotagentbench/shared/general.md",
+    "notes": "Two representation wrappers: public_tool(name, arguments) and execute_primitive(code). Actual source tool arguments/results and code/receipt pairs are preserved in order, with non-success tool calls masked. No generated rationale or missing wire messages."
+  }
+}

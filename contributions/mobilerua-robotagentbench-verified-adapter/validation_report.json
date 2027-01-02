@@ -1,0 +1,90 @@
+{
+  "schema_version": "sharerua.validation.v1",
+  "status": "PASS",
+  "storage_format": "custom_adapter",
+  "validated_at": "2026-12-30T17:15:01Z",
+  "stats": {
+    "episodes": 5,
+    "unique_physical_episodes": 5,
+    "messages": 1496,
+    "assistant_turns": 693,
+    "supervised_turns": 617,
+    "masked_assistant_turns": 76,
+    "image_references": 414,
+    "tool_returned_images": 0,
+    "unique_images_decoded": 414,
+    "cameras_declared": 4,
+    "contract_has_eef_state": true,
+    "observation_turns_with_state": 798,
+    "episodes_with_tools": 5,
+    "tool_call_turns": 693,
+    "total_tool_calls": 693,
+    "tool_response_messages": 693,
+    "turns_with_think_rationale": 0,
+    "avg_rationale_words": 0.0,
+    "json_structured_action_turns": 0,
+    "unique_tasks": 5,
+    "unique_layouts": 5,
+    "episodes_with_layout_id": 5,
+    "episodes_missing_layout_id": 0,
+    "max_episodes_per_layout": 1,
+    "layout_cap_limit": 10,
+    "layouts_over_cap": 0,
+    "top_over_cap_layouts": [],
+    "success_episodes": 5,
+    "outcome_tier_counts": {
+      "success_complete": 0,
+      "goal_directed_partial": 0,
+      "unlabeled": 5
+    },
+    "split_counts": {
+      "train": 0,
+      "eval": 5,
+      "unlabeled": 0
+    },
+    "turns_per_episode": {
+      "min": 18,
+      "median": 72,
+      "mean": 138.6,
+      "max": 365
+    },
+    "turn_histogram": {
+      "1": 0,
+      "2-5": 0,
+      "6-10": 0,
+      "11-20": 1,
+      "21-50": 1,
+      "51+": 3
+    },
+    "avg_images_per_episode": 82.8
+  },
+  "hashes": {
+    "rollouts_jsonl_sha256": "52d5b3f1382022e3bed8dd7dea1e9a1d93f75e699283f1e79a954afdf47a8c80",
+    "contract_json_sha256": "6d4a38e6708cb8e67a9be7dd561f5647d4d9a84b9886021788e53ebed4912dcd",
+    "submission_json_sha256": "d64b5c34dfaa84b5fa29795a49ded9a3b303bbf043ed7702efb1d17de484b7ee"
+  },
+  "checks": {
+    "chat_roles_and_boundaries": true,
+    "tool_call_pairing_ok": true,
+    "all_referenced_images_decoded": true,
+    "causal_user_anti_leakage": true,
+    "no_host_path_or_prompt_leakage": true,
+    "holdout_split_check": true,
+    "layout_diversity_cap_ok": true,
+    "outcome_tier_separation_ok": true
+  },
+  "errors": [],
+  "error_count": 0,
+  "warnings": [
+    "rollouts.jsonl:4 (mobilerua_rab_ep072): user message 1 has 3 images, while contract.json declares 4 cameras",
+    "rollouts.jsonl:4 (mobilerua_rab_ep072): user message 20 has 3 images, while contract.json declares 4 cameras",
+    "rollouts.jsonl:4 (mobilerua_rab_ep072): user message 45 has 3 images, while contract.json declares 4 cameras",
+    "rollouts.jsonl:4 (mobilerua_rab_ep072): user message 52 has 3 images, while contract.json declares 4 cameras",
+    "rollouts.jsonl:4 (mobilerua_rab_ep072): user message 59 has 3 images, while contract.json declares 4 cameras",
+    "rollouts.jsonl:4 (mobilerua_rab_ep072): user message 64 has 3 images, while contract.json declares 4 cameras",
+    "rollouts.jsonl: 3 episode(s) exceed 50 turns and 0 episode(s) exceed 200 images; if converting high-frequency teleop (20-50Hz), consider sparse manipulation keyframes or action-chunked turns (horizon_steps_per_turn)"
+  ],
+  "warning_count": 7,
+  "validation_scope": "sample_verified",
+  "adapter_script": "converter.py"
+}
