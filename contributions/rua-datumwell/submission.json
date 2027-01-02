@@ -9,9 +9,14 @@
   "contribution_type": "public_dataset_conversion",
   "contributors": [
     {
+      "name": "Datumwell and DROID",
+      "role": "Original data"
+    },
+    {
       "name": "ShareRUA Maintainers",
       "github": "rua-index",
-      "affiliation": "StarVLA Community"
+      "affiliation": "StarVLA Community",
+      "role": "Curation, conversion and validation"
     }
   ],
   "hf_dataset_id": "shareRUA/droid-teleopdemos-cotfilling",
@@ -27,7 +32,7 @@
     "cot_pattern": "keyframe_rationale",
     "success_filter": "success_only",
     "source_dataset_name": "allen-datumwell/datumwell-embodiedtrace",
-    "source_attribution": "DROID contributors (Khazatsky et al.) and Datumwell.",
+    "source_attribution": "The DROID team (Khazatsky et al.) collected the demonstrations. Datumwell released EmbodiedTrace with pose targets and retrospective explanations. ShareRUA Maintainers (StarVLA Community) selected the 77 successful demonstrations with instructions, paired targets with decision-time observations, and validated the conversion.",
     "policy_or_agent": "Human teleoperation",
     "task_families": [
       "DROID manipulation"
@@ -36,5 +41,6 @@
     "language": "en",
     "notes": "Kept the 77 successful DROID demonstrations with instructions. Used Datumwell sparse absolute pose targets and retrospective labels; excluded future observations from each decision input. [Previous layout and original files](https://huggingface.co/datasets/shareRUA/droid-teleopdemos-cotfilling/tree/29abece098d4736d932d17c004d1f8e693d71f86). [Original JSONL and camera frames](https://huggingface.co/datasets/shareRUA/droid-teleopdemos-cotfilling/tree/97e55900659379ebf52cdbe62338cb95f107c667).",
     "outcome_tier": "success_complete"
-  }
+  },
+  "hf_revision": "2b31940cc106044213f864359086a5a7053f54f0"
 }
