@@ -1,0 +1,135 @@
+{
+  "schema_version": "sharerua.contract.v1",
+  "embodiment": "R1Pro mobile bimanual manipulator",
+  "execution_paradigm": "direct_action",
+  "control_frequency_hz": 30,
+  "camera_order": "head_rgb, left_wrist_rgb, right_wrist_rgb at source frame t, resized to 320 px width.",
+  "cameras": [
+    {
+      "id": "head_rgb",
+      "role": "head"
+    },
+    {
+      "id": "left_wrist_rgb",
+      "role": "eye_in_hand_left"
+    },
+    {
+      "id": "right_wrist_rgb",
+      "role": "eye_in_hand_right"
+    }
+  ],
+  "state_spec": {
+    "coordinate_frame": "robot_base",
+    "fields": [
+      {
+        "name": "left_xyz",
+        "shape": [
+          3
+        ],
+        "unit": "m",
+        "description": "EEF relative to the robot base, observation.state[186:189]."
+      },
+      {
+        "name": "left_xyzw",
+        "shape": [
+          4
+        ],
+        "unit": "unit quaternion",
+        "description": "EEF orientation in XYZW order, observation.state[189:193]."
+      },
+      {
+        "name": "left_fingers",
+        "shape": [
+          2
+        ],
+        "unit": "m",
+        "description": "Finger joint positions, observation.state[193:195]."
+      },
+      {
+        "name": "right_xyz",
+        "shape": [
+          3
+        ],
+        "unit": "m",
+        "description": "EEF relative to the robot base, observation.state[225:228]."
+      },
+      {
+        "name": "right_xyzw",
+        "shape": [
+          4
+        ],
+        "unit": "unit quaternion",
+        "description": "EEF orientation in XYZW order, observation.state[228:232]."
+      },
+      {
+        "name": "right_fingers",
+        "shape": [
+          2
+        ],
+        "unit": "m",
+        "description": "Finger joint positions, observation.state[232:234]."
+      }
+    ]
+  },
+  "action_spec": {
+    "control_mode": "behavior_r1pro_native23",
+    "coordinate_frame": "robot_base and joint space",
+    "fields": [
+      {
+        "name": "base",
+        "shape": [
+          3
+        ],
+        "unit": "normalized",
+        "description": "Local vx, vy and yaw rate scaled by 0.75 m/s, 0.75 m/s and 1 rad/s."
+      },
+      {
+        "name": "torso",
+        "shape": [
+          4
+        ],
+        "unit": "rad",
+        "description": "Absolute joint targets in controller order."
+      },
+      {
+        "name": "left_arm",
+        "shape": [
+          7
+        ],
+        "unit": "rad",
+        "description": "Absolute arm joint targets in controller order."
+      },
+      {
+        "name": "left_gripper",
+        "shape": [
+          1
+        ],
+        "unit": "normalized",
+        "description": "Positive opens (+1), negative closes (-1)."
+      },
+      {
+        "name": "right_arm",
+        "shape": [
+          7
+        ],
+        "unit": "rad",
+        "description": "Absolute arm joint targets in controller order."
+      },
+      {
+        "name": "right_gripper",
+        "shape": [
+          1
+        ],
+        "unit": "normalized",
+        "description": "Positive opens (+1), negative closes (-1)."
+      }
+    ],
+    "notes": "Each actions row is the flattened concatenation of the fields above. Five rows span [t,t+5) at 30 Hz. Partial tails are discarded. Values use decimal half-up rounding to four places."
+  },
+  "runtime_spec": {
+    "action_granularity": "action_chunk",
+    "chunk_size": 5,
+    "active_vision_tools": false,
+    "helper_symbols": []
+  }
+}

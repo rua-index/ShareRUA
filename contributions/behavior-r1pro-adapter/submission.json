@@ -1,0 +1,46 @@
+{
+  "schema_version": "sharerua.submission.v1",
+  "slug": "behavior-r1pro-adapter",
+  "title": "BEHAVIOR-1K \u2022 R1Pro radio demonstrations",
+  "summary": "StanfordVL's BEHAVIOR-1K Challenge demonstrations show a mobile bimanual robot turning on a radio. The adapter aligns three RGB views and measured poses with five successive native actions. Review 24 windows per episode or reproduce all 1,280 full windows from episodes 10, 20 and 30.",
+  "benchmark_id": "behavior",
+  "contribution_type": "public_dataset_conversion",
+  "source_track": "offline_demo_converted",
+  "cot_source": "none",
+  "dataset_split": "eval",
+  "training_eligible": false,
+  "contributors": [
+    {
+      "name": "BEHAVIOR-1K project (original demonstrations)",
+      "github": "StanfordVL",
+      "affiliation": "Stanford University"
+    },
+    {
+      "name": "Jiehui Huang",
+      "github": "JackAILab",
+      "affiliation": "HKUST"
+    }
+  ],
+  "hf_dataset_id": "behavior-1k/2025-challenge-demos",
+  "hf_revision": "33639692425296185f245aaa648530178c7b3d2b",
+  "source_dataset_url": "https://huggingface.co/datasets/behavior-1k/2025-challenge-demos/tree/33639692425296185f245aaa648530178c7b3d2b",
+  "license": "mit",
+  "holdout_verified": true,
+  "holdout_statement": "All three public demonstration episodes are isolated for adapter review. The local eval label excludes every window from training. These are neither official challenge test instances nor measurements of policy performance.",
+  "dataset_meta": {
+    "data_origin": "public_dataset_conversion",
+    "rollout_method": "human_teleop",
+    "cot_pattern": "none_direct_action",
+    "execution_paradigm": "direct_action",
+    "trace_fidelity": "offline_converted",
+    "success_filter": "unfiltered",
+    "environment": "Simulation",
+    "task_families": [
+      "turning_on_radio"
+    ],
+    "policy_or_agent": "BEHAVIOR Challenge demonstration",
+    "language": "en",
+    "notes": "Upstream lists 10,000 demonstrations. Only the three listed episodes are covered by this adapter. The upstream dataset card specifies MIT for the demonstrations. Simulator and scene assets are separate and excluded. The local conversion preserves command order and marks assistant indices for inspection. No outcome is inferred. Sparse samples skip intervening control steps. Use --dense for consecutive complete chunks. Jiehui Huang contributed the adapter and sample validation.",
+    "declared_total_episodes": 10000
+  }
+}
