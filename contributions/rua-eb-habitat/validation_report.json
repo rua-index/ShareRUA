@@ -73,7 +73,7 @@
   "hashes": {
     "rollouts_jsonl_sha256": "6656c3df51b2606850871e10ff3353f1970d7c09b10509ce10e153ee27f132d8",
     "contract_json_sha256": "d0ab047cf86dc3c4a0704ea6922b32d326c127737dc1f85a147fd82d82ef1266",
-    "submission_json_sha256": "95e7c05eba65a572bd28449a0af498878d15c3719097a91b55c417fe5c1b0fcf"
+    "submission_json_sha256": "8d7883259aa727c9c2348d3116e3552b3bb1e0e6f606a4f999a24d6cad0bb628"
   },
   "checks": {
     "chat_roles_and_boundaries": true,
